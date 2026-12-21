@@ -5,164 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Green Vision OHS</title>
   <style>
-    :root {
-      --green-dark: #0f6b4b;
-      --green-mid: #16805a;
-      --bg-top: #e8f5ee;
-      --bg-bottom: #f3f7f5;
-      --card-bg: #ffffff;
-      --text-dark: #102a20;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      background: linear-gradient(180deg, #e8f5ee 0%, #f3f7f5 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
-      color: var(--text-dark);
+      padding: 20px;
+      color: #102a20;
     }
-
     .frame {
       width: 100%;
       max-width: 440px;
-      background: var(--card-bg);
-      border-radius: 28px;
+      background: #ffffff;
+      border-radius: 26px;
       overflow: hidden;
-      box-shadow: 0 20px 50px rgba(15, 107, 75, 0.14);
+      box-shadow: 0 20px 45px rgba(15, 107, 75, 0.14);
     }
-
     .hero {
-      background: linear-gradient(160deg, var(--green-mid), var(--green-dark));
+      background: linear-gradient(160deg, #16805a, #0f6b4b);
       color: #ffffff;
-      padding: 28px 24px 34px;
+      padding: 26px 22px 30px;
     }
-
     .badge {
       display: inline-block;
       background: rgba(255, 255, 255, 0.16);
       border: 1px solid rgba(255, 255, 255, 0.25);
       border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 0.85rem;
-      margin-bottom: 18px;
-    }
-
-    .hero h1 {
-      margin: 0;
-      font-size: 2rem;
-      font-weight: 800;
-      letter-spacing: 0.2px;
-    }
-
-    .content {
-      padding: 26px 22px 30px;
-    }
-
-    .pledge-card {
-      width: 100%;
-      border: 0;
-      border-radius: 22px;
-      background: linear-gradient(135deg, #16805a, #0e6346);
-      color: #ffffff;
-      padding: 24px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      text-align: right;
-      cursor: pointer;
-      box-shadow: 0 12px 24px rgba(15, 107, 75, 0.22);
-      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
-    }
-
-    .pledge-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 16px 28px rgba(15, 107, 75, 0.28);
-    }
-
-    .pledge-card:active {
-      transform: scale(0.99);
-    }
-
-    .pledge-card[data-done="true"] {
-      background: linear-gradient(135deg, #0d5c40, #094530);
-    }
-
-    .pledge-text {
-      font-size: 1.45rem;
-      font-weight: 800;
-      line-height: 1.35;
-    }
-
-    .tap-cue {
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 999px;
-      padding: 10px 14px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .hand-icon {
-      width: 20px;
-      height: 20px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      animation: tap-pulse 1.5s ease-in-out infinite;
-    }
-
-    .pledge-card[data-done="true"] .hand-icon {
-      animation: none;
-    }
-
-    @keyframes tap-pulse {
-      0%, 100% {
-        transform: translate(0, 0) scale(1);
-      }
-      50% {
-        transform: translate(-3px, -2px) scale(1.08);
-      }
-    }
-
-    .feedback {
-      margin-top: 14px;
-      min-height: 24px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--green-dark);
-      text-align: center;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .hand-icon {
-        animation: none;
-      }
-      .pledge-card {
-        transition: none;
-      }
-    }
-  </style>
-</head>
-<body>
-  <main class="frame">
-    <header class="hero">
-      <div class="badge">The Earth Prize 2027 • ثانوية العلماء — بغداد</div>
-      <h1>Green Vision OHS</h1>
-    </header>
-
-    <section class="content">
-      <button class="pledge-card" id="pledge-action" type="button" data-done="false" aria-label="أتعهد بعدم رمي النفايات في
+      
