@@ -1,3 +1,8 @@
+تم دمج كل التعديلات مباشرةً داخل الكود الكامل (index.html)، وأصبح جاهزاً للنسخ والرفع على GitHub Pages:
+ * جدول 5 أيام متجدد أسبوعياً (الأحد → الخميس): يُحسب تلقائياً حسب الأسبوع الحالي، ويُفتح قفل كل يوم تدريجياً (الأحد، الاثنين، الثلاثاء، الأربعاء، الخميس).
+ * عطلة نهاية الأسبوع (الجمعة والسبت): تظهر رسالة تنبيه واضحة بأن التحدي متوقف للراحة ويُعاد فتحه الأحد القادم، ولا يُسمح بالضغط العشوائي على الأيام المقفولة.
+ * استبدال 365: تم تغيير البطاقة الثالثة في الإحصائيات إلى ~180 (أيام دوام مدرسي تقريبية بالسنة) وتغيير أيام التحدي إلى 5.
+ * دعم كامل للعربية والإنجليزية: بما في ذلك أسماء الأيام ورسائل القفل والعطلة.
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -388,13 +393,24 @@
       margin-top: 6px;
     }
 
-    /* 7-Day Challenge */
+    /* 5-Day Challenge */
     .challenge-wrapper {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 24px;
       padding: 28px;
       box-shadow: var(--shadow);
+    }
+
+    .weekend-banner {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      text-align: center;
     }
 
     .progress-bar-wrap {
@@ -453,12 +469,23 @@
       border-color: var(--accent);
     }
 
+    .challenge-item.locked {
+      opacity: 0.65;
+      background: #f1f5f9;
+      border-style: dashed;
+      cursor: not-allowed;
+    }
+
     .challenge-item input {
       width: 20px;
       height: 20px;
       margin-top: 4px;
       accent-color: var(--primary);
       cursor: pointer;
+    }
+
+    .challenge-item.locked input {
+      cursor: not-allowed;
     }
 
     .challenge-day {
@@ -605,7 +632,7 @@
       </a>
       <nav>
         <a href="#stats" data-i18n="navImpact">الأثر</a>
-        <a href="#challenge" data-i18n="navChallenge">تحدي 7 أيام</a>
+        <a href="#challenge" data-i18n="navChallenge">تحدي 5 أيام</a>
         <a href="#hotspots" data-i18n="navHotspots">الأماكن المهمة</a>
         <a href="#posters" data-i18n="navPosters">البوسترات</a>
       </nav>
@@ -652,12 +679,12 @@
         <div class="stat-label" data-i18n="stat1">أعضاء الفريق الطلابي</div>
       </div>
       <div class="stat-card">
-        <div class="stat-number">7</div>
-        <div class="stat-label" data-i18n="stat2">أيام في تحدي النظافة</div>
+        <div class="stat-number">5</div>
+        <div class="stat-label" data-i18n="stat2">أيام الدوام في التحدي</div>
       </div>
       <div class="stat-card">
-        <div class="stat-number">365</div>
-        <div class="stat-label" data-i18n="stat3">يوماً من العادات الصغيرة</div>
+        <div class="stat-number">~180</div>
+        <div class="stat-label" data-i18n="stat3">يوم دوام تقريبي بالسنة</div>
       </div>
       <div class="stat-card">
         <div class="stat-number" id="localPledgeCount">0</div>
@@ -666,18 +693,20 @@
     </div>
   </section>
 
-  <!-- 7-Day Challenge -->
+  <!-- 5-Day Challenge -->
   <section id="challenge">
     <div class="section-head">
-      <h2 data-i18n="challengeTitle">تحدي الـ 7 أيام للنظافة</h2>
-      <p data-i18n="challengeDesc">خطوات بسيطة جداً يمكنك تطبيقها كل يوم. علامات الصح تُحفظ تلقائياً في متصفحك.</p>
+      <h2 data-i18n="challengeTitle">تحدي الـ 5 أيام للنظافة (الأحد – الخميس)</h2>
+      <p data-i18n="challengeDesc">يتجدد أسبوعياً ويُفتح كل يوم في موعده. علامات الصح تُحفظ تلقائياً في متصفحك لهذا الأسبوع.</p>
     </div>
 
     <div class="challenge-wrapper">
+      <div id="weekendBanner"></div>
+
       <div class="progress-bar-wrap">
         <div class="progress-meta">
           <span data-i18n="progressLabel">تقدمك في التحدي</span>
-          <span id="progressText">0 / 7</span>
+          <span id="progressText">0 / 5</span>
         </div>
         <div class="progress-track">
           <div class="progress-fill" id="progressFill"></div>
@@ -772,7 +801,7 @@
     const translations = {
       ar: {
         navImpact: "الأثر",
-        navChallenge: "تحدي 7 أيام",
+        navChallenge: "تحدي 5 أيام",
         navHotspots: "الأماكن المهمة",
         navPosters: "البوسترات",
         badge: "ثانوية العلماء للمتفوقين — بغداد • The Earth Prize 2027",
@@ -788,12 +817,14 @@
         tipHeading: "💡 نصيحة بيئية سريعة:",
         tipNext: "نصيحة أخرى",
         stat1: "أعضاء الفريق الطلابي",
-        stat2: "أيام في تحدي النظافة",
-        stat3: "يوماً من العادات الصغيرة",
+        stat2: "أيام الدوام في التحدي",
+        stat3: "يوم دوام تقريبي بالسنة",
         stat4: "تعهد من هذا الجهاز",
-        challengeTitle: "تحدي الـ 7 أيام للنظافة",
-        challengeDesc: "خطوات بسيطة جداً يمكنك تطبيقها كل يوم. علامات الصح تُحفظ تلقائياً في متصفحك.",
+        challengeTitle: "تحدي الـ 5 أيام للنظافة (الأحد – الخميس)",
+        challengeDesc: "يتجدد أسبوعياً ويُفتح كل يوم في موعده. علامات الصح تُحفظ تلقائياً في متصفحك لهذا الأسبوع.",
         progressLabel: "تقدمك في التحدي",
+        weekendMsg: "اليوم عطلة نهاية الأسبوع (الجمعة / السبت) — لا يوجد تحدٍ جديد، ويُفتح الأسبوع الجديد يوم الأحد.",
+        lockedLabel: "مقفول حتى يومه",
         hotspotsTitle: "الأماكن التي تحتاج انتباهنا في المدرسة",
         hotspotsDesc: "تركيزنا على المناطق التي تتجمع فيها الأوساخ الصغيرة عادةً لتبقى المدرسة نظيفة طوال الدوام.",
         spot1Title: "الممرات بعد الفرصة",
@@ -824,18 +855,16 @@
           "إعادة استخدام قنينة الماء يقلل عشرات القناني البلاستيكية شهرياً."
         ],
         challenges: [
-          { day: "اليوم 1", text: "لا تترك أي ورقة على رحلتك أو تحتها عند نهاية الدوام." },
-          { day: "اليوم 2", text: "التقط قطعة نفايات واحدة من الممر وضعها في السلة." },
-          { day: "اليوم 3", text: "استخدم قنينة ماء قابلة لإعادة الاستخدام إن أمكن." },
-          { day: "اليوم 4", text: "تأكد من رمي أغلفة الطعام بعد الفرصة في السلة مباشرة." },
-          { day: "اليوم 5", text: "ذكّر صديقك بلطف إذا نسي ورقة أو قنينة في مكانه." },
-          { day: "اليوم 6", text: "رتّب حقيبتك وأفرغ الأوراق الزائدة في سلة المهملات بالمنزل." },
-          { day: "اليوم 7", text: "شارك فكرة أو نصيحة عن النظافة مع أحد زملائك." }
+          { day: "الأحد", text: "لا تترك أي ورقة على رحلتك أو تحتها عند نهاية الدوام." },
+          { day: "الاثنين", text: "التقط قطعة نفايات واحدة من الممر وضعها في السلة." },
+          { day: "الثلاثاء", text: "استخدم قنينة ماء قابلة لإعادة الاستخدام إن أمكن." },
+          { day: "الأربعاء", text: "تأكد من رمي أغلفة الطعام بعد الفرصة في السلة مباشرة." },
+          { day: "الخميس", text: "ذكّر صديقك بلطف إذا نسي ورقة أو قنينة في مكانه." }
         ]
       },
       en: {
         navImpact: "Impact",
-        navChallenge: "7-Day Challenge",
+        navChallenge: "5-Day Challenge",
         navHotspots: "Hotspots",
         navPosters: "Posters",
         badge: "Scholars High School for Outstanding Students — Baghdad • The Earth Prize 2027",
@@ -851,12 +880,14 @@
         tipHeading: "💡 Quick Eco Tip:",
         tipNext: "Next tip",
         stat1: "Student Team Members",
-        stat2: "Days in the Challenge",
-        stat3: "Days of Small Habits",
+        stat2: "School Days in Challenge",
+        stat3: "Approx. School Days/Year",
         stat4: "Pledge on This Device",
-        challengeTitle: "7-Day Cleanliness Challenge",
-        challengeDesc: "Very simple actions you can practice every day. Your checkmarks are saved automatically in your browser.",
+        challengeTitle: "5-Day Cleanliness Challenge (Sun – Thu)",
+        challengeDesc: "Resets weekly and unlocks day by day. Your checkmarks are saved automatically for this week.",
         progressLabel: "Your Progress",
+        weekendMsg: "Weekend break (Friday / Saturday) — no new challenge today; the new week unlocks on Sunday.",
+        lockedLabel: "Locked until its day",
         hotspotsTitle: "Key Areas That Need Our Attention",
         hotspotsDesc: "Focusing on the school spaces where small litter usually builds up so our campus stays clean all day.",
         spot1Title: "Hallways After Break",
@@ -887,13 +918,11 @@
           "Reusing a water bottle can save dozens of plastic bottles every single month."
         ],
         challenges: [
-          { day: "Day 1", text: "Leave no paper on or under your desk at the end of the day." },
-          { day: "Day 2", text: "Pick up one piece of litter in the hallway and throw it in a bin." },
-          { day: "Day 3", text: "Bring a reusable water bottle to school if you can." },
-          { day: "Day 4", text: "Throw food wrappers directly into the bin after break." },
-          { day: "Day 5", text: "Kindly remind a friend if they forget a wrapper or bottle." },
-          { day: "Day 6", text: "Clean out old scrap papers from your school bag at home." },
-          { day: "Day 7", text: "Share one simple cleanliness tip with a classmate." }
+          { day: "Sunday", text: "Leave no paper on or under your desk at the end of the day." },
+          { day: "Monday", text: "Pick up one piece of litter in the hallway and throw it in a bin." },
+          { day: "Tuesday", text: "Bring a reusable water bottle to school if you can." },
+          { day: "Wednesday", text: "Throw food wrappers directly into the bin after break." },
+          { day: "Thursday", text: "Kindly remind a friend if they forget a wrapper or bottle." }
         ]
       }
     };
@@ -965,9 +994,24 @@
       updatePledgeUI(true);
     }
 
-    function getCheckedDays() {
+    function getIraqSchoolWeekInfo() {
+      const now = new Date();
+      const jsDay = now.getDay(); // 0=الأحد, 1=الاثنين, ..., 4=الخميس, 5=الجمعة, 6=السبت
+
+      const sundayStart = new Date(now);
+      sundayStart.setHours(0, 0, 0, 0);
+      sundayStart.setDate(now.getDate() - jsDay);
+
+      const weekKey = `gv_week_${sundayStart.getFullYear()}_${sundayStart.getMonth() + 1}_${sundayStart.getDate()}`;
+      const isWeekend = (jsDay === 5 || jsDay === 6);
+      const maxUnlockedIndex = isWeekend ? -1 : Math.min(jsDay, 4);
+
+      return { weekKey, isWeekend, maxUnlockedIndex };
+    }
+
+    function getCheckedDays(weekKey) {
       try {
-        return JSON.parse(localStorage.getItem('gv_challenges') || '[]');
+        return JSON.parse(localStorage.getItem(weekKey) || '[]');
       } catch {
         return [];
       }
@@ -975,16 +1019,33 @@
 
     function renderChallenges() {
       const list = document.getElementById('challengeList');
+      const banner = document.getElementById('weekendBanner');
       const items = translations[currentLang].challenges;
-      const checked = getCheckedDays();
+      const { weekKey, isWeekend, maxUnlockedIndex } = getIraqSchoolWeekInfo();
+      const checked = getCheckedDays(weekKey).filter(i => i >= 0 && i < items.length);
+
+      banner.innerHTML = isWeekend
+        ? `<div class="weekend-banner">${translations[currentLang].weekendMsg}</div>`
+        : '';
 
       list.innerHTML = items.map((item, idx) => {
+        const isUnlocked = !isWeekend && idx <= maxUnlockedIndex;
         const isChecked = checked.includes(idx);
+        const lockedClass = !isUnlocked ? 'locked' : '';
+        const checkedClass = isChecked ? 'checked' : '';
+
         return `
-          <label class="challenge-item ${isChecked ? 'checked' : ''}">
-            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleChallenge(${idx})" />
+          <label class="challenge-item ${checkedClass} ${lockedClass}">
+            <input
+              type="checkbox"
+              ${isChecked ? 'checked' : ''}
+              ${!isUnlocked ? 'disabled' : ''}
+              onchange="toggleChallenge(${idx})"
+            />
             <div>
-              <span class="challenge-day">${item.day}</span>
+              <span class="challenge-day">
+                ${item.day} ${!isUnlocked ? `🔒 (${translations[currentLang].lockedLabel})` : ''}
+              </span>
               <span class="challenge-text">${item.text}</span>
             </div>
           </label>
@@ -998,13 +1059,16 @@
     }
 
     function toggleChallenge(idx) {
-      let checked = getCheckedDays();
+      const { weekKey, isWeekend, maxUnlockedIndex } = getIraqSchoolWeekInfo();
+      if (isWeekend || idx > maxUnlockedIndex) return;
+
+      let checked = getCheckedDays(weekKey);
       if (checked.includes(idx)) {
         checked = checked.filter(i => i !== idx);
       } else {
         checked.push(idx);
       }
-      localStorage.setItem('gv_challenges', JSON.stringify(checked));
+      localStorage.setItem(weekKey, JSON.stringify(checked));
       renderChallenges();
     }
 
@@ -1012,3 +1076,4 @@
   </script>
 </body>
 </html>
+
