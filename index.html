@@ -361,7 +361,7 @@
     /* Stats Strip */
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 18px;
     }
 
@@ -417,6 +417,12 @@
       border-radius: 999px;
       font-weight: 800;
       font-size: 0.92rem;
+    }
+
+    .streak-pill.frozen {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-color: #bfdbfe;
     }
 
     .weekend-banner {
@@ -724,10 +730,6 @@
         <div class="stat-label" data-i18n="stat3">يوم دوام تقريبي بالسنة</div>
       </div>
       <div class="stat-card">
-        <div class="stat-number" id="localPledgeCount">0</div>
-        <div class="stat-label" data-i18n="stat4">تعهد من هذا الجهاز</div>
-      </div>
-      <div class="stat-card">
         <div class="stat-number" id="streakStatNumber">0</div>
         <div class="stat-label" data-i18n="stat5">ستريك متتالي</div>
       </div>
@@ -864,14 +866,14 @@
         stat1: "أعضاء الفريق الطلابي",
         stat2: "أيام الدوام في التحدي",
         stat3: "يوم دوام تقريبي بالسنة",
-        stat4: "تعهد من هذا الجهاز",
         stat5: "ستريك متتالي",
         streakLabel: "الستريك",
+        streakFrozen: "مجمد للعطلة",
         dayUnit: "يوم",
         challengeTitle: "تحدي الـ 5 أيام للنظافة (الأحد – الخميس)",
         challengeDesc: "يتجدد أسبوعياً ويُفتح كل يوم في موعده. علامات الصح تُحفظ تلقائياً في متصفحك لهذا الأسبوع.",
         progressLabel: "تقدمك في التحدي",
-        weekendMsg: "اليوم عطلة نهاية الأسبوع (الجمعة / السبت) — لا يوجد تحدٍ جديد، ويُفتح الأسبوع الجديد يوم الأحد.",
+        weekendMsg: "اليوم عطلة نهاية الأسبوع (الجمعة / السبت) — الستريك مجمّد وثابت حتى الأحد الساعة 12:00 صباحاً.",
         lockedLabel: "مقفول حتى يومه",
         doneTitle: "🌟 كفو! أكملت التحدي 5/5 لهذا الأسبوع",
         doneQuote: "«الوعي الحقيقي ليس في الكلمات، بل في أثرٍ نظيف تتركه وراءك كل يوم.»",
@@ -932,14 +934,14 @@
         stat1: "Student Team Members",
         stat2: "School Days in Challenge",
         stat3: "Approx. School Days/Year",
-        stat4: "Pledge on This Device",
         stat5: "Active Streak",
         streakLabel: "Streak",
+        streakFrozen: "Frozen for weekend",
         dayUnit: "days",
         challengeTitle: "5-Day Cleanliness Challenge (Sun – Thu)",
         challengeDesc: "Resets weekly and unlocks day by day. Your checkmarks are saved automatically for this week.",
         progressLabel: "Your Progress",
-        weekendMsg: "Weekend break (Friday / Saturday) — no new challenge today; the new week unlocks on Sunday.",
+        weekendMsg: "Weekend break (Friday / Saturday) — streak is frozen until Sunday 12:00 AM.",
         lockedLabel: "Locked until its day",
         doneTitle: "🌟 Amazing! You completed 5/5 this week",
         doneQuote: "“True awareness isn’t just words—it’s the clean mark you leave behind every day.”",
@@ -1023,10 +1025,6 @@
     function updatePledgeUI(pledged) {
       const btn = document.getElementById('pledgeBtn');
       const status = document.getElementById('pledgeStatus');
-      const countEl = document.getElementById('localPledgeCount');
-      const count = parseInt(localStorage.getItem('gv_pledge_count') || '0', 10);
-
-      countEl.textContent = count;
 
       if (pledged) {
         btn.classList.add('done');
@@ -1040,12 +1038,7 @@
     }
 
     function takePledge() {
-      const already = localStorage.getItem('gv_pledged') === 'true';
-      if (!already) {
-        localStorage.setItem('gv_pledged', 'true');
-        const count = parseInt(localStorage.getItem('gv_pledge_count') || '0', 10);
-        localStorage.setItem('gv_pledge_count', String(count + 1));
-      }
+      localStorage.setItem('gv_pledged', 'true');
       updatePledgeUI(true);
     }
 
@@ -1084,10 +1077,25 @@
       return streak;
     }
 
+    function getEffectiveStreak(weekKey, isWeekend, checkedDays, totalDays) {
+      const currentWeekStreak = calculateStreak(checkedDays, totalDays);
+
+      if (!isWeekend) {
+        localStorage.setItem('gv_frozen_streak_week', weekKey);
+        localStorage.setItem('gv_frozen_streak_value', String(currentWeekStreak));
+        return currentWeekStreak;
+      }
+
+      const savedWeek = localStorage.getItem('gv_frozen_streak_week');
+      const savedValue = parseInt(localStorage.getItem('gv_frozen_streak_value') || '0', 10);
+      return savedWeek === weekKey ? savedValue : currentWeekStreak;
+    }
+
     function renderChallenges() {
       const list = document.getElementById('challengeList');
       const banner = document.getElementById('weekendBanner');
       const completionBanner = document.getElementById('completionBanner');
+      const streakBadge = document.getElementById('streakBadge');
       const items = translations[currentLang].challenges;
       const { weekKey, isWeekend, maxUnlockedIndex } = getIraqSchoolWeekInfo();
       const checked = getCheckedDays(weekKey).filter(i => i >= 0 && i < items.length);
@@ -1125,10 +1133,13 @@
       document.getElementById('progressText').textContent = `${doneCount} / ${items.length}`;
       document.getElementById('progressFill').style.width = `${percent}%`;
 
-      const streak = calculateStreak(checked, items.length);
+      const streak = getEffectiveStreak(weekKey, isWeekend, checked, items.length);
       document.getElementById('streakStatNumber').textContent = streak;
-      document.getElementById('streakBadge').textContent =
-        `🔥 ${translations[currentLang].streakLabel}: ${streak} ${translations[currentLang].dayUnit}`;
+
+      streakBadge.classList.toggle('frozen', isWeekend);
+      streakBadge.textContent = isWeekend
+        ? `❄️ ${translations[currentLang].streakLabel}: ${streak} ${translations[currentLang].dayUnit} (${translations[currentLang].streakFrozen})`
+        : `🔥 ${translations[currentLang].streakLabel}: ${streak} ${translations[currentLang].dayUnit}`;
 
       completionBanner.innerHTML = doneCount === items.length
         ? `
