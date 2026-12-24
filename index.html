@@ -44,6 +44,116 @@
       font-family: 'Inter', 'Cairo', sans-serif;
     }
 
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    /* Layer 1: Pledge Modal Overlay */
+    .pledge-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(15, 47, 44, 0.55);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      opacity: 1;
+      transition: opacity 0.28s ease;
+    }
+
+    .pledge-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .pledge-modal {
+      width: 100%;
+      max-width: 460px;
+      background: linear-gradient(160deg, var(--primary-dark), #0d9488);
+      color: white;
+      padding: 32px 26px;
+      border-radius: 26px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.38);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pledge-modal::before {
+      content: "";
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      background: rgba(255, 255, 255, 0.09);
+      border-radius: 50%;
+      top: -65px;
+      inset-inline-end: -65px;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .modal-tag {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .modal-lang-btn {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pledge-modal h2 {
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+      position: relative;
+    }
+
+    .pledge-modal p {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.98rem;
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .pledge-btn {
+      width: 100%;
+      background: white;
+      color: var(--primary-dark);
+      border: none;
+      padding: 15px 20px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 1.02rem;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s;
+      position: relative;
+    }
+
+    .pledge-btn:hover {
+      transform: scale(1.02);
+      background: #f0fdfa;
+    }
+
     /* Header & Nav */
     header {
       position: sticky;
@@ -167,17 +277,17 @@
     .hero {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 64px 20px 48px;
+      padding: 64px 20px 44px;
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 40px;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
       align-items: center;
     }
 
     @media (max-width: 860px) {
       .hero {
         grid-template-columns: 1fr;
-        padding: 40px 20px 32px;
+        padding: 40px 20px 28px;
         text-align: center;
       }
     }
@@ -212,7 +322,7 @@
       color: var(--muted);
       font-size: 1.08rem;
       margin-bottom: 28px;
-      max-width: 560px;
+      max-width: 600px;
     }
 
     @media (max-width: 860px) {
@@ -272,99 +382,36 @@
       border-color: var(--primary-light);
     }
 
-    /* Pledge Card in Hero */
-    .pledge-card {
-      background: linear-gradient(160deg, var(--primary-dark), #0d9488);
-      color: white;
-      padding: 32px;
-      border-radius: 26px;
-      box-shadow: 0 20px 40px rgba(15, 118, 110, 0.22);
-      position: relative;
-      overflow: hidden;
+    .tip-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow);
     }
 
-    .pledge-card::before {
-      content: "";
-      position: absolute;
-      width: 180px;
-      height: 180px;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 50%;
-      top: -60px;
-      inset-inline-end: -60px;
-    }
-
-    .pledge-card h2 {
-      font-size: 1.45rem;
-      margin-bottom: 10px;
-      position: relative;
-    }
-
-    .pledge-card p {
-      color: rgba(255, 255, 255, 0.88);
-      font-size: 0.96rem;
-      margin-bottom: 22px;
-      position: relative;
-    }
-
-    .pledge-btn {
-      width: 100%;
-      background: white;
-      color: var(--primary-dark);
-      border: none;
-      padding: 14px 20px;
-      border-radius: 14px;
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 1rem;
-      cursor: pointer;
-      transition: transform 0.15s, background 0.2s;
-      position: relative;
-    }
-
-    .pledge-btn:hover {
-      transform: scale(1.02);
-      background: #f0fdfa;
-    }
-
-    .pledge-btn.done {
-      background: #d1fae5;
-      color: #065f46;
-    }
-
-    .pledge-status {
-      margin-top: 14px;
-      font-size: 0.9rem;
-      color: #ccfbf1;
-      text-align: center;
-      font-weight: 600;
-      min-height: 24px;
-    }
-
-    .tip-box {
-      margin-top: 18px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 14px;
-      padding: 14px;
-      font-size: 0.9rem;
-    }
-
-    .tip-box strong {
+    .tip-card strong {
       display: block;
-      margin-bottom: 4px;
-      color: #99f6e4;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .tip-card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 16px;
     }
 
     .tip-refresh {
-      margin-top: 8px;
-      background: transparent;
-      color: white;
-      border: 1px solid rgba(255, 255, 255, 0.4);
-      padding: 4px 12px;
-      border-radius: 8px;
+      background: #e6f7f3;
+      color: var(--primary-dark);
+      border: 1px solid #bce8de;
+      padding: 8px 16px;
+      border-radius: 10px;
       font-family: inherit;
-      font-size: 0.8rem;
+      font-size: 0.88rem;
+      font-weight: 700;
       cursor: pointer;
     }
 
@@ -672,7 +719,22 @@
 </head>
 <body>
 
-  <!-- Header -->
+  <!-- Layer 1: One-Time Pledge Modal -->
+  <div class="pledge-overlay hidden" id="pledgeOverlay" role="dialog" aria-modal="true" aria-labelledby="pledgeModalTitle">
+    <div class="pledge-modal">
+      <div class="modal-top">
+        <span class="modal-tag">Green Vision OHS</span>
+        <button class="modal-lang-btn" id="modalLangToggle" onclick="toggleLanguage()">English</button>
+      </div>
+      <h2 id="pledgeModalTitle" data-i18n="pledgeTitle">تعهد الطالب</h2>
+      <p data-i18n="pledgeDesc">قبل دخولك إلى المنصة، تعهّد بالمحافظة على نظافة صفك والممرات ورمي النفايات في الأماكن المخصصة لها.</p>
+      <button class="pledge-btn" onclick="acceptPledgeModal()" data-i18n="pledgeBtn">
+        ✋ أتعهد برمي النفايات في مكانها
+      </button>
+    </div>
+  </div>
+
+  <!-- Layer 2: Main Platform -->
   <header>
     <div class="nav-container">
       <a href="#" class="brand">
@@ -706,20 +768,10 @@
       </div>
     </div>
 
-    <div class="pledge-card">
-      <h2 data-i18n="pledgeTitle">تعهد الطالب</h2>
-      <p data-i18n="pledgeDesc">اضغط أدناه لتتعهد بالمحافظة على نظافة صفك والممرات ورمي النفايات في الأماكن المخصصة لها.</p>
-      <button class="pledge-btn" id="pledgeBtn" onclick="takePledge()" data-i18n="pledgeBtn">
-        ✋ أتعهد برمي النفايات في مكانها
-      </button>
-      <div class="pledge-status" id="pledgeStatus"></div>
-
-      <div class="tip-box">
-        <strong data-i18n="tipHeading">💡 نصيحة بيئية سريعة:</strong>
-        <span id="dailyTip"></span>
-        <br />
-        <button class="tip-refresh" onclick="nextTip()" data-i18n="tipNext">نصيحة أخرى</button>
-      </div>
+    <div class="tip-card">
+      <strong data-i18n="tipHeading">💡 نصيحة بيئية سريعة</strong>
+      <p id="dailyTip"></p>
+      <button class="tip-refresh" onclick="nextTip()" data-i18n="tipNext">نصيحة أخرى</button>
     </div>
   </section>
 
@@ -863,11 +915,9 @@
         heroBtn1: "ابدأ تحدي النظافة",
         heroBtn2: "اكتشف النقاط المهمة",
         pledgeTitle: "تعهد الطالب",
-        pledgeDesc: "اضغط أدناه لتتعهد بالمحافظة على نظافة صفك والممرات ورمي النفايات في الأماكن المخصصة لها.",
+        pledgeDesc: "قبل دخولك إلى المنصة، تعهّد بالمحافظة على نظافة صفك والممرات ورمي النفايات في الأماكن المخصصة لها.",
         pledgeBtn: "✋ أتعهد برمي النفايات في مكانها",
-        pledgeBtnDone: "✅ شكراً! تم تسجيل تعهدك",
-        pledgeMsg: "ممتاز! كل خطوة صغيرة تصنع فرقاً كبيراً في مدرستنا.",
-        tipHeading: "💡 نصيحة بيئية سريعة:",
+        tipHeading: "💡 نصيحة بيئية سريعة",
         tipNext: "نصيحة أخرى",
         stat1: "أعضاء الفريق الطلابي",
         stat2: "أيام الدوام في التحدي",
@@ -928,11 +978,9 @@
         heroBtn1: "Start the Challenge",
         heroBtn2: "Explore Hotspots",
         pledgeTitle: "Student Pledge",
-        pledgeDesc: "Click below to pledge that you will keep your classroom and hallways clean and use the trash bins.",
+        pledgeDesc: "Before entering the platform, pledge to keep your classroom and hallways clean and use the trash bins.",
         pledgeBtn: "✋ I pledge to put litter in the bin",
-        pledgeBtnDone: "✅ Thank you! Pledge recorded",
-        pledgeMsg: "Awesome! Every small action makes a big difference in our school.",
-        tipHeading: "💡 Quick Eco Tip:",
+        tipHeading: "💡 Quick Eco Tip",
         tipNext: "Next tip",
         stat1: "Student Team Members",
         stat2: "School Days in Challenge",
@@ -987,13 +1035,35 @@
     let currentLang = localStorage.getItem('gv_lang') || 'ar';
     let tipIndex = 0;
 
+    function initPledgeLayer() {
+      const pledged = localStorage.getItem('gv_pledged') === 'true';
+      const overlay = document.getElementById('pledgeOverlay');
+
+      if (!pledged) {
+        overlay.classList.remove('hidden');
+        document.body.classList.add('modal-open');
+      } else {
+        overlay.classList.add('hidden');
+        document.body.classList.remove('modal-open');
+      }
+    }
+
+    function acceptPledgeModal() {
+      localStorage.setItem('gv_pledged', 'true');
+      const overlay = document.getElementById('pledgeOverlay');
+      overlay.classList.add('hidden');
+      document.body.classList.remove('modal-open');
+    }
+
     function applyLanguage(lang) {
       currentLang = lang;
       localStorage.setItem('gv_lang', lang);
       document.documentElement.lang = lang;
       document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
 
-      document.getElementById('langToggle').textContent = lang === 'ar' ? 'English' : 'العربية';
+      const toggleLabel = lang === 'ar' ? 'English' : 'العربية';
+      document.getElementById('langToggle').textContent = toggleLabel;
+      document.getElementById('modalLangToggle').textContent = toggleLabel;
 
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
@@ -1002,8 +1072,6 @@
         }
       });
 
-      const pledged = localStorage.getItem('gv_pledged') === 'true';
-      updatePledgeUI(pledged);
       renderTip();
       renderChallenges();
     }
@@ -1022,29 +1090,9 @@
       renderTip();
     }
 
-    function updatePledgeUI(pledged) {
-      const btn = document.getElementById('pledgeBtn');
-      const status = document.getElementById('pledgeStatus');
-
-      if (pledged) {
-        btn.classList.add('done');
-        btn.textContent = translations[currentLang].pledgeBtnDone;
-        status.textContent = translations[currentLang].pledgeMsg;
-      } else {
-        btn.classList.remove('done');
-        btn.textContent = translations[currentLang].pledgeBtn;
-        status.textContent = '';
-      }
-    }
-
-    function takePledge() {
-      localStorage.setItem('gv_pledged', 'true');
-      updatePledgeUI(true);
-    }
-
     function getIraqSchoolWeekInfo() {
       const now = new Date();
-      const jsDay = now.getDay(); // 0=الأحد, 1=الاثنين, ..., 4=الخميس, 5=الجمعة, 6=السبت
+      const jsDay = now.getDay();
 
       const sundayStart = new Date(now);
       sundayStart.setHours(0, 0, 0, 0);
@@ -1163,6 +1211,7 @@
       renderChallenges();
     }
 
+    initPledgeLayer();
     applyLanguage(currentLang);
   </script>
 </body>
