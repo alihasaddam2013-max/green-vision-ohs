@@ -49,7 +49,7 @@
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -61,7 +61,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
     }
 
     .brand {
@@ -71,7 +71,8 @@
       text-decoration: none;
       color: var(--primary-dark);
       font-weight: 800;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
+      white-space: nowrap;
     }
 
     .brand-icon {
@@ -84,6 +85,7 @@
       place-items: center;
       font-size: 1.2rem;
       box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+      flex-shrink: 0;
     }
 
     nav {
@@ -104,6 +106,34 @@
       color: var(--primary);
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .header-streak {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #fff7ed;
+      color: #c2410c;
+      border: 1px solid #fed7aa;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .header-streak.frozen {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-color: #bfdbfe;
+    }
+
     .lang-btn {
       background: var(--primary);
       color: white;
@@ -115,6 +145,7 @@
       font-size: 0.85rem;
       cursor: pointer;
       transition: transform 0.15s, background 0.2s;
+      white-space: nowrap;
     }
 
     .lang-btn:hover {
@@ -125,6 +156,10 @@
     @media (max-width: 768px) {
       nav {
         display: none;
+      }
+
+      .brand span:last-child {
+        font-size: 0.98rem;
       }
     }
 
@@ -397,34 +432,6 @@
       box-shadow: var(--shadow);
     }
 
-    .challenge-top-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .streak-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #fff7ed;
-      color: #c2410c;
-      border: 1px solid #fed7aa;
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 0.92rem;
-    }
-
-    .streak-pill.frozen {
-      background: #eff6ff;
-      color: #1d4ed8;
-      border-color: #bfdbfe;
-    }
-
     .weekend-banner {
       background: #fffbeb;
       border: 1px solid #fde68a;
@@ -456,8 +463,7 @@
     }
 
     .progress-bar-wrap {
-      flex: 1;
-      min-width: 240px;
+      margin-bottom: 22px;
     }
 
     .progress-meta {
@@ -679,7 +685,10 @@
         <a href="#hotspots" data-i18n="navHotspots">الأماكن المهمة</a>
         <a href="#posters" data-i18n="navPosters">البوسترات</a>
       </nav>
-      <button class="lang-btn" id="langToggle" onclick="toggleLanguage()">English</button>
+      <div class="header-actions">
+        <div class="header-streak" id="headerStreak">🔥 0</div>
+        <button class="lang-btn" id="langToggle" onclick="toggleLanguage()">English</button>
+      </div>
     </div>
   </header>
 
@@ -746,17 +755,14 @@
     <div class="challenge-wrapper">
       <div id="weekendBanner"></div>
 
-      <div class="challenge-top-bar">
-        <div class="progress-bar-wrap">
-          <div class="progress-meta">
-            <span data-i18n="progressLabel">تقدمك في التحدي</span>
-            <span id="progressText">0 / 5</span>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill" id="progressFill"></div>
-          </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-meta">
+          <span data-i18n="progressLabel">تقدمك في التحدي</span>
+          <span id="progressText">0 / 5</span>
         </div>
-        <div class="streak-pill" id="streakBadge">🔥 الستريك: 0 يوم</div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
       </div>
 
       <div class="challenge-list" id="challengeList"></div>
@@ -867,9 +873,6 @@
         stat2: "أيام الدوام في التحدي",
         stat3: "يوم دوام تقريبي بالسنة",
         stat5: "ستريك متتالي",
-        streakLabel: "الستريك",
-        streakFrozen: "مجمد للعطلة",
-        dayUnit: "يوم",
         challengeTitle: "تحدي الـ 5 أيام للنظافة (الأحد – الخميس)",
         challengeDesc: "يتجدد أسبوعياً ويُفتح كل يوم في موعده. علامات الصح تُحفظ تلقائياً في متصفحك لهذا الأسبوع.",
         progressLabel: "تقدمك في التحدي",
@@ -935,9 +938,6 @@
         stat2: "School Days in Challenge",
         stat3: "Approx. School Days/Year",
         stat5: "Active Streak",
-        streakLabel: "Streak",
-        streakFrozen: "Frozen for weekend",
-        dayUnit: "days",
         challengeTitle: "5-Day Cleanliness Challenge (Sun – Thu)",
         challengeDesc: "Resets weekly and unlocks day by day. Your checkmarks are saved automatically for this week.",
         progressLabel: "Your Progress",
@@ -1095,7 +1095,7 @@
       const list = document.getElementById('challengeList');
       const banner = document.getElementById('weekendBanner');
       const completionBanner = document.getElementById('completionBanner');
-      const streakBadge = document.getElementById('streakBadge');
+      const headerStreak = document.getElementById('headerStreak');
       const items = translations[currentLang].challenges;
       const { weekKey, isWeekend, maxUnlockedIndex } = getIraqSchoolWeekInfo();
       const checked = getCheckedDays(weekKey).filter(i => i >= 0 && i < items.length);
@@ -1136,10 +1136,8 @@
       const streak = getEffectiveStreak(weekKey, isWeekend, checked, items.length);
       document.getElementById('streakStatNumber').textContent = streak;
 
-      streakBadge.classList.toggle('frozen', isWeekend);
-      streakBadge.textContent = isWeekend
-        ? `❄️ ${translations[currentLang].streakLabel}: ${streak} ${translations[currentLang].dayUnit} (${translations[currentLang].streakFrozen})`
-        : `🔥 ${translations[currentLang].streakLabel}: ${streak} ${translations[currentLang].dayUnit}`;
+      headerStreak.classList.toggle('frozen', isWeekend);
+      headerStreak.textContent = isWeekend ? `❄️ ${streak}` : `🔥 ${streak}`;
 
       completionBanner.innerHTML = doneCount === items.length
         ? `
