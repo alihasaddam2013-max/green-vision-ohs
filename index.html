@@ -361,7 +361,7 @@
     /* Stats Strip */
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 18px;
     }
 
@@ -397,6 +397,28 @@
       box-shadow: var(--shadow);
     }
 
+    .challenge-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .streak-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff7ed;
+      color: #c2410c;
+      border: 1px solid #fed7aa;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
     .weekend-banner {
       background: #fffbeb;
       border: 1px solid #fde68a;
@@ -408,8 +430,28 @@
       text-align: center;
     }
 
+    .completion-banner {
+      margin-top: 20px;
+      background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+      border: 1.5px solid #34d399;
+      color: #065f46;
+      padding: 18px 20px;
+      border-radius: 16px;
+      text-align: center;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.12);
+    }
+
+    .completion-banner strong {
+      display: block;
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+      color: #047857;
+    }
+
     .progress-bar-wrap {
-      margin-bottom: 24px;
+      flex: 1;
+      min-width: 240px;
     }
 
     .progress-meta {
@@ -650,7 +692,7 @@
     </div>
 
     <div class="pledge-card">
-      <h2 data-i18n="pledgeTitle">تعهد طالب OHS</h2>
+      <h2 data-i18n="pledgeTitle">تعهد الطالب</h2>
       <p data-i18n="pledgeDesc">اضغط أدناه لتتعهد بالمحافظة على نظافة صفك والممرات ورمي النفايات في الأماكن المخصصة لها.</p>
       <button class="pledge-btn" id="pledgeBtn" onclick="takePledge()" data-i18n="pledgeBtn">
         ✋ أتعهد برمي النفايات في مكانها
@@ -685,6 +727,10 @@
         <div class="stat-number" id="localPledgeCount">0</div>
         <div class="stat-label" data-i18n="stat4">تعهد من هذا الجهاز</div>
       </div>
+      <div class="stat-card">
+        <div class="stat-number" id="streakStatNumber">0</div>
+        <div class="stat-label" data-i18n="stat5">ستريك متتالي</div>
+      </div>
     </div>
   </section>
 
@@ -698,17 +744,21 @@
     <div class="challenge-wrapper">
       <div id="weekendBanner"></div>
 
-      <div class="progress-bar-wrap">
-        <div class="progress-meta">
-          <span data-i18n="progressLabel">تقدمك في التحدي</span>
-          <span id="progressText">0 / 5</span>
+      <div class="challenge-top-bar">
+        <div class="progress-bar-wrap">
+          <div class="progress-meta">
+            <span data-i18n="progressLabel">تقدمك في التحدي</span>
+            <span id="progressText">0 / 5</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
         </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="progressFill"></div>
-        </div>
+        <div class="streak-pill" id="streakBadge">🔥 الستريك: 0 يوم</div>
       </div>
 
       <div class="challenge-list" id="challengeList"></div>
+      <div id="completionBanner"></div>
     </div>
   </section>
 
@@ -804,7 +854,7 @@
         heroDesc: "مبادرة طلابية تهدف لتحويل النظافة في مدرستنا إلى عادة يومية سهلة ومستمرة، عبر التوعية العملية، والبوسترات، والتقاط النفايات الصغيرة في طريقنا دون الحاجة لمحاضرات طويلة.",
         heroBtn1: "ابدأ تحدي النظافة",
         heroBtn2: "اكتشف النقاط المهمة",
-        pledgeTitle: "تعهد طالب OHS",
+        pledgeTitle: "تعهد الطالب",
         pledgeDesc: "اضغط أدناه لتتعهد بالمحافظة على نظافة صفك والممرات ورمي النفايات في الأماكن المخصصة لها.",
         pledgeBtn: "✋ أتعهد برمي النفايات في مكانها",
         pledgeBtnDone: "✅ شكراً! تم تسجيل تعهدك",
@@ -815,11 +865,16 @@
         stat2: "أيام الدوام في التحدي",
         stat3: "يوم دوام تقريبي بالسنة",
         stat4: "تعهد من هذا الجهاز",
+        stat5: "ستريك متتالي",
+        streakLabel: "الستريك",
+        dayUnit: "يوم",
         challengeTitle: "تحدي الـ 5 أيام للنظافة (الأحد – الخميس)",
         challengeDesc: "يتجدد أسبوعياً ويُفتح كل يوم في موعده. علامات الصح تُحفظ تلقائياً في متصفحك لهذا الأسبوع.",
         progressLabel: "تقدمك في التحدي",
         weekendMsg: "اليوم عطلة نهاية الأسبوع (الجمعة / السبت) — لا يوجد تحدٍ جديد، ويُفتح الأسبوع الجديد يوم الأحد.",
         lockedLabel: "مقفول حتى يومه",
+        doneTitle: "🌟 كفو! أكملت التحدي 5/5 لهذا الأسبوع",
+        doneQuote: "«الوعي الحقيقي ليس في الكلمات، بل في أثرٍ نظيف تتركه وراءك كل يوم.»",
         hotspotsTitle: "الأماكن التي تحتاج انتباهنا في المدرسة",
         hotspotsDesc: "تركيزنا على المناطق التي تتجمع فيها الأوساخ الصغيرة عادةً لتبقى المدرسة نظيفة طوال الدوام.",
         spot1Title: "الممرات بعد الفرصة",
@@ -867,7 +922,7 @@
         heroDesc: "A student-led initiative turning school cleanliness into an easy, repeatable daily habit through practical awareness, posters, and picking up small litter along our walking paths.",
         heroBtn1: "Start the Challenge",
         heroBtn2: "Explore Hotspots",
-        pledgeTitle: "OHS Student Pledge",
+        pledgeTitle: "Student Pledge",
         pledgeDesc: "Click below to pledge that you will keep your classroom and hallways clean and use the trash bins.",
         pledgeBtn: "✋ I pledge to put litter in the bin",
         pledgeBtnDone: "✅ Thank you! Pledge recorded",
@@ -878,11 +933,16 @@
         stat2: "School Days in Challenge",
         stat3: "Approx. School Days/Year",
         stat4: "Pledge on This Device",
+        stat5: "Active Streak",
+        streakLabel: "Streak",
+        dayUnit: "days",
         challengeTitle: "5-Day Cleanliness Challenge (Sun – Thu)",
         challengeDesc: "Resets weekly and unlocks day by day. Your checkmarks are saved automatically for this week.",
         progressLabel: "Your Progress",
         weekendMsg: "Weekend break (Friday / Saturday) — no new challenge today; the new week unlocks on Sunday.",
         lockedLabel: "Locked until its day",
+        doneTitle: "🌟 Amazing! You completed 5/5 this week",
+        doneQuote: "“True awareness isn’t just words—it’s the clean mark you leave behind every day.”",
         hotspotsTitle: "Key Areas That Need Our Attention",
         hotspotsDesc: "Focusing on the school spaces where small litter usually builds up so our campus stays clean all day.",
         spot1Title: "Hallways After Break",
@@ -1012,9 +1072,22 @@
       }
     }
 
+    function calculateStreak(checkedDays, totalDays) {
+      let streak = 0;
+      for (let i = 0; i < totalDays; i++) {
+        if (checkedDays.includes(i)) {
+          streak++;
+        } else {
+          break;
+        }
+      }
+      return streak;
+    }
+
     function renderChallenges() {
       const list = document.getElementById('challengeList');
       const banner = document.getElementById('weekendBanner');
+      const completionBanner = document.getElementById('completionBanner');
       const items = translations[currentLang].challenges;
       const { weekKey, isWeekend, maxUnlockedIndex } = getIraqSchoolWeekInfo();
       const checked = getCheckedDays(weekKey).filter(i => i >= 0 && i < items.length);
@@ -1051,6 +1124,20 @@
       const percent = Math.round((doneCount / items.length) * 100);
       document.getElementById('progressText').textContent = `${doneCount} / ${items.length}`;
       document.getElementById('progressFill').style.width = `${percent}%`;
+
+      const streak = calculateStreak(checked, items.length);
+      document.getElementById('streakStatNumber').textContent = streak;
+      document.getElementById('streakBadge').textContent =
+        `🔥 ${translations[currentLang].streakLabel}: ${streak} ${translations[currentLang].dayUnit}`;
+
+      completionBanner.innerHTML = doneCount === items.length
+        ? `
+          <div class="completion-banner">
+            <strong>${translations[currentLang].doneTitle}</strong>
+            <span>${translations[currentLang].doneQuote}</span>
+          </div>
+        `
+        : '';
     }
 
     function toggleChallenge(idx) {
