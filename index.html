@@ -56,11 +56,11 @@
       display: grid;
       place-items: center;
       padding: 20px;
-      background: rgba(15, 47, 44, 0.55);
+      background: rgba(15, 47, 44, 0.58);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       opacity: 1;
-      transition: opacity 0.28s ease;
+      transition: opacity 0.35s ease;
     }
 
     .pledge-overlay.hidden {
@@ -79,6 +79,24 @@
       text-align: center;
       position: relative;
       overflow: hidden;
+      animation: modalPopIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .pledge-overlay.hidden .pledge-modal {
+      transform: scale(0.94) translateY(10px);
+      opacity: 0;
+    }
+
+    @keyframes modalPopIn {
+      from {
+        opacity: 0;
+        transform: scale(0.9) translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
     }
 
     .pledge-modal::before {
@@ -90,6 +108,12 @@
       border-radius: 50%;
       top: -65px;
       inset-inline-end: -65px;
+      animation: floatGlow 5s ease-in-out infinite;
+    }
+
+    @keyframes floatGlow {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(-10px, 12px); }
     }
 
     .modal-top {
@@ -145,13 +169,71 @@
       font-weight: 800;
       font-size: 1.02rem;
       cursor: pointer;
-      transition: transform 0.15s, background 0.2s;
+      transition: transform 0.18s, background 0.2s, box-shadow 0.2s;
       position: relative;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+      animation: btnPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes btnPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.025); }
     }
 
     .pledge-btn:hover {
-      transform: scale(1.02);
+      animation: none;
+      transform: translateY(-2px) scale(1.02);
       background: #f0fdfa;
+    }
+
+    .pledge-thanks {
+      display: none;
+      position: relative;
+      padding: 12px 0 4px;
+      animation: thanksIn 0.35s ease both;
+    }
+
+    .pledge-modal.confirmed .pledge-form-content {
+      display: none;
+    }
+
+    .pledge-modal.confirmed .pledge-thanks {
+      display: block;
+    }
+
+    .thanks-check {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: #d1fae5;
+      color: #065f46;
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+      font-weight: 800;
+      animation: checkPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes checkPop {
+      0% { transform: scale(0.3) rotate(-18deg); opacity: 0; }
+      75% { transform: scale(1.12) rotate(4deg); }
+      100% { transform: scale(1) rotate(0); opacity: 1; }
+    }
+
+    @keyframes thanksIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .pledge-thanks h3 {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    .pledge-thanks p {
+      margin-bottom: 0;
+      color: #ccfbf1;
     }
 
     /* Header & Nav */
@@ -721,16 +803,24 @@
 
   <!-- Layer 1: One-Time Pledge Modal -->
   <div class="pledge-overlay hidden" id="pledgeOverlay" role="dialog" aria-modal="true" aria-labelledby="pledgeModalTitle">
-    <div class="pledge-modal">
-      <div class="modal-top">
-        <span class="modal-tag">Green Vision OHS</span>
-        <button class="modal-lang-btn" id="modalLangToggle" onclick="toggleLanguage()">English</button>
+    <div class="pledge-modal" id="pledgeModal">
+      <div class="pledge-form-content">
+        <div class="modal-top">
+          <span class="modal-tag">Green Vision OHS</span>
+          <button class="modal-lang-btn" id="modalLangToggle" onclick="toggleLanguage()">English</button>
+        </div>
+        <h2 id="pledgeModalTitle" data-i18n="pledgeTitle">تعهد الطالب</h2>
+        <p data-i18n="pledgeDesc">قبل دخولك إلى المنصة، تعهّد بالمحافظة على نظافة صفك والممرات ورمي النفايات في الأماكن المخصصة لها.</p>
+        <button class="pledge-btn" onclick="acceptPledgeModal()" data-i18n="pledgeBtn">
+          ✋ أتعهد برمي النفايات في مكانها
+        </button>
       </div>
-      <h2 id="pledgeModalTitle" data-i18n="pledgeTitle">تعهد الطالب</h2>
-      <p data-i18n="pledgeDesc">قبل دخولك إلى المنصة، تعهّد بالمحافظة على نظافة صفك والممرات ورمي النفايات في الأماكن المخصصة لها.</p>
-      <button class="pledge-btn" onclick="acceptPledgeModal()" data-i18n="pledgeBtn">
-        ✋ أتعهد برمي النفايات في مكانها
-      </button>
+
+      <div class="pledge-thanks">
+        <div class="thanks-check">✓</div>
+        <h3 data-i18n="thanksTitle">شكراً لتعهدك!</h3>
+        <p data-i18n="thanksMsg">كل خطوة صغيرة منك تصنع فرقاً حقيقياً في مدرستنا.</p>
+      </div>
     </div>
   </div>
 
@@ -917,6 +1007,8 @@
         pledgeTitle: "تعهد الطالب",
         pledgeDesc: "قبل دخولك إلى المنصة، تعهّد بالمحافظة على نظافة صفك والممرات ورمي النفايات في الأماكن المخصصة لها.",
         pledgeBtn: "✋ أتعهد برمي النفايات في مكانها",
+        thanksTitle: "شكراً لتعهدك!",
+        thanksMsg: "كل خطوة صغيرة منك تصنع فرقاً حقيقياً في مدرستنا.",
         tipHeading: "💡 نصيحة بيئية سريعة",
         tipNext: "نصيحة أخرى",
         stat1: "أعضاء الفريق الطلابي",
@@ -980,6 +1072,8 @@
         pledgeTitle: "Student Pledge",
         pledgeDesc: "Before entering the platform, pledge to keep your classroom and hallways clean and use the trash bins.",
         pledgeBtn: "✋ I pledge to put litter in the bin",
+        thanksTitle: "Thank you for pledging!",
+        thanksMsg: "Every small step from you makes a real difference in our school.",
         tipHeading: "💡 Quick Eco Tip",
         tipNext: "Next tip",
         stat1: "Student Team Members",
@@ -1034,10 +1128,15 @@
 
     let currentLang = localStorage.getItem('gv_lang') || 'ar';
     let tipIndex = 0;
+    let isPledgeClosing = false;
 
     function initPledgeLayer() {
       const pledged = localStorage.getItem('gv_pledged') === 'true';
       const overlay = document.getElementById('pledgeOverlay');
+      const modal = document.getElementById('pledgeModal');
+
+      modal.classList.remove('confirmed');
+      isPledgeClosing = false;
 
       if (!pledged) {
         overlay.classList.remove('hidden');
@@ -1049,10 +1148,19 @@
     }
 
     function acceptPledgeModal() {
+      if (isPledgeClosing) return;
+      isPledgeClosing = true;
+
       localStorage.setItem('gv_pledged', 'true');
+      const modal = document.getElementById('pledgeModal');
       const overlay = document.getElementById('pledgeOverlay');
-      overlay.classList.add('hidden');
-      document.body.classList.remove('modal-open');
+
+      modal.classList.add('confirmed');
+
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+        document.body.classList.remove('modal-open');
+      }, 1400);
     }
 
     function applyLanguage(lang) {
