@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gv-ohs-v1';
+const CACHE_NAME = 'gv-ohs-v4';
 const ASSETS = [
   './',
   './index.html',
