@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -6,7 +7,6 @@
   <title>Green Vision OHS | رؤية خضراء</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#0f766e" />
-  <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -25,16 +25,8 @@
       --radius: 18px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: 'Cairo', 'Inter', sans-serif;
       background-color: var(--bg);
@@ -42,769 +34,199 @@
       line-height: 1.7;
       overflow-x: hidden;
     }
+    html[lang="en"] body { font-family: 'Inter', 'Cairo', sans-serif; }
+    body.modal-open { overflow: hidden; }
 
-    html[lang="en"] body {
-      font-family: 'Inter', 'Cairo', sans-serif;
-    }
-
-    body.modal-open {
-      overflow: hidden;
-    }
-
-    /* Layer 1: Pledge Modal Overlay */
+    /* Pledge Modal */
     .pledge-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 2000;
-      display: grid;
-      place-items: center;
-      padding: 20px;
+      position: fixed; inset: 0; z-index: 2000;
+      display: grid; place-items: center; padding: 20px;
       background: rgba(15, 47, 44, 0.58);
       backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      opacity: 1;
-      transition: opacity 0.35s ease;
+      opacity: 1; transition: opacity 0.35s ease;
     }
-
-    .pledge-overlay.hidden {
-      opacity: 0;
-      pointer-events: none;
-    }
-
+    .pledge-overlay.hidden { opacity: 0; pointer-events: none; }
     .pledge-modal {
-      width: 100%;
-      max-width: 460px;
+      width: 100%; max-width: 460px;
       background: linear-gradient(160deg, var(--primary-dark), #0d9488);
-      color: white;
-      padding: 32px 26px;
-      border-radius: 26px;
+      color: white; padding: 32px 26px; border-radius: 26px;
       box-shadow: 0 24px 60px rgba(15, 23, 42, 0.38);
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-      animation: modalPopIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
-      transition: transform 0.35s ease, opacity 0.35s ease;
+      text-align: center; position: relative; overflow: hidden;
     }
-
-    .pledge-overlay.hidden .pledge-modal {
-      transform: scale(0.94) translateY(10px);
-      opacity: 0;
-    }
-
-    @keyframes modalPopIn {
-      from {
-        opacity: 0;
-        transform: scale(0.9) translateY(18px);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-      }
-    }
-
-    .pledge-modal::before {
-      content: "";
-      position: absolute;
-      width: 190px;
-      height: 190px;
-      background: rgba(255, 255, 255, 0.09);
-      border-radius: 50%;
-      top: -65px;
-      inset-inline-end: -65px;
-      animation: floatGlow 5s ease-in-out infinite;
-    }
-
-    @keyframes floatGlow {
-      0%, 100% { transform: translate(0, 0); }
-      50% { transform: translate(-10px, 12px); }
-    }
-
-    .modal-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 18px;
-      position: relative;
-    }
-
+    .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
     .modal-tag {
       background: rgba(255, 255, 255, 0.16);
       border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
+      padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
     }
-
     .modal-lang-btn {
-      background: rgba(255, 255, 255, 0.2);
-      color: white;
+      background: rgba(255, 255, 255, 0.2); color: white;
       border: 1px solid rgba(255, 255, 255, 0.35);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
+      padding: 5px 12px; border-radius: 999px;
+      font-family: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer;
     }
-
-    .pledge-modal h2 {
-      font-size: 1.6rem;
-      margin-bottom: 10px;
-      position: relative;
-    }
-
-    .pledge-modal p {
-      color: rgba(255, 255, 255, 0.9);
-      font-size: 0.98rem;
-      margin-bottom: 24px;
-      position: relative;
-    }
-
+    .pledge-modal h2 { font-size: 1.6rem; margin-bottom: 10px; }
+    .pledge-modal p { color: rgba(255, 255, 255, 0.9); font-size: 0.98rem; margin-bottom: 24px; }
     .pledge-btn {
-      width: 100%;
-      background: white;
-      color: var(--primary-dark);
-      border: none;
-      padding: 15px 20px;
-      border-radius: 14px;
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 1.02rem;
-      cursor: pointer;
-      transition: transform 0.18s, background 0.2s, box-shadow 0.2s;
-      position: relative;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
-      animation: btnPulse 2.4s ease-in-out infinite;
+      width: 100%; background: white; color: var(--primary-dark); border: none;
+      padding: 15px 20px; border-radius: 14px; font-family: inherit;
+      font-weight: 800; font-size: 1.02rem; cursor: pointer;
     }
-
-    @keyframes btnPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.025); }
-    }
-
-    .pledge-btn:hover {
-      animation: none;
-      transform: translateY(-2px) scale(1.02);
-      background: #f0fdfa;
-    }
-
-    .pledge-thanks {
-      display: none;
-      position: relative;
-      padding: 12px 0 4px;
-      animation: thanksIn 0.35s ease both;
-    }
-
-    .pledge-modal.confirmed .pledge-form-content {
-      display: none;
-    }
-
-    .pledge-modal.confirmed .pledge-thanks {
-      display: block;
-    }
-
+    .pledge-thanks { display: none; padding: 12px 0 4px; }
+    .pledge-modal.confirmed .pledge-form-content { display: none; }
+    .pledge-modal.confirmed .pledge-thanks { display: block; }
     .thanks-check {
-      width: 64px;
-      height: 64px;
-      margin: 0 auto 14px;
-      border-radius: 50%;
-      background: #d1fae5;
-      color: #065f46;
-      display: grid;
-      place-items: center;
-      font-size: 2rem;
-      font-weight: 800;
-      animation: checkPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+      width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 50%;
+      background: #d1fae5; color: #065f46; display: grid; place-items: center;
+      font-size: 2rem; font-weight: 800;
     }
 
-    @keyframes checkPop {
-      0% { transform: scale(0.3) rotate(-18deg); opacity: 0; }
-      75% { transform: scale(1.12) rotate(4deg); }
-      100% { transform: scale(1) rotate(0); opacity: 1; }
-    }
-
-    @keyframes thanksIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .pledge-thanks h3 {
-      font-size: 1.5rem;
-      margin-bottom: 6px;
-    }
-
-    .pledge-thanks p {
-      margin-bottom: 0;
-      color: #ccfbf1;
-    }
-
-    /* Header & Nav */
+    /* Header */
     header {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
+      position: sticky; top: 0; z-index: 1000;
       background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
-
     .nav-container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      max-width: 1120px; margin: 0 auto; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
-
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--primary-dark);
-      font-weight: 800;
-      font-size: 1.12rem;
-      white-space: nowrap;
+      display: flex; align-items: center; gap: 10px; text-decoration: none;
+      color: var(--primary-dark); font-weight: 800; font-size: 1.12rem; white-space: nowrap;
     }
-
     .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: white;
-      display: grid;
-      place-items: center;
-      font-size: 1.2rem;
-      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
-      flex-shrink: 0;
+      width: 38px; height: 38px; border-radius: 12px;
+      background: #ffffff; border: 1px solid var(--border);
+      display: grid; place-items: center; overflow: hidden; flex-shrink: 0;
     }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-    }
-
-    nav a {
-      text-decoration: none;
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: color 0.2s;
-    }
-
-    nav a:hover {
-      color: var(--primary);
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
+    nav { display: flex; align-items: center; gap: 18px; }
+    nav a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 0.95rem; }
+    nav a:hover { color: var(--primary); }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; flex-wrap: wrap; }
     .header-streak {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: #fff7ed;
-      color: #c2410c;
-      border: 1px solid #fed7aa;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 0.9rem;
-      line-height: 1.2;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa;
+      padding: 6px 12px; border-radius: 999px; font-weight: 800; font-size: 0.9rem; white-space: nowrap;
     }
-
-    .header-streak.frozen {
-      background: #eff6ff;
-      color: #1d4ed8;
-      border-color: #bfdbfe;
+    .header-streak.frozen { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .install-btn {
+      background: #ecfdf5; color: var(--primary-dark); border: 1px solid #a7f3d0;
+      padding: 7px 12px; border-radius: 999px; font-family: inherit;
+      font-weight: 800; font-size: 0.82rem; cursor: pointer; white-space: nowrap;
     }
-
     .lang-btn {
-      background: var(--primary);
-      color: white;
-      border: none;
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: transform 0.15s, background 0.2s;
-      white-space: nowrap;
+      background: var(--primary); color: white; border: none;
+      padding: 8px 16px; border-radius: 999px; font-family: inherit;
+      font-weight: 700; font-size: 0.85rem; cursor: pointer; white-space: nowrap;
     }
+    @media (max-width: 820px) { nav { display: none; } }
 
-    .lang-btn:hover {
-      background: var(--primary-dark);
-      transform: translateY(-1px);
-    }
-
-    @media (max-width: 768px) {
-      nav {
-        display: none;
-      }
-
-      .brand span:last-child {
-        font-size: 0.98rem;
-      }
-    }
-
-    /* Hero Section */
+    /* Hero */
     .hero {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 64px 20px 44px;
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 36px;
-      align-items: center;
+      max-width: 1120px; margin: 0 auto; padding: 56px 20px 36px;
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; align-items: center;
     }
-
-    @media (max-width: 860px) {
-      .hero {
-        grid-template-columns: 1fr;
-        padding: 40px 20px 28px;
-        text-align: center;
-      }
-    }
-
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; text-align: center; } }
     .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #e6f7f3;
-      color: var(--primary-dark);
-      border: 1px solid #bce8de;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 18px;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #e6f7f3; color: var(--primary-dark); border: 1px solid #bce8de;
+      padding: 6px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 700; margin-bottom: 16px;
     }
-
-    .hero h1 {
-      font-size: clamp(2rem, 4vw, 3.1rem);
-      line-height: 1.25;
-      color: var(--text);
-      margin-bottom: 16px;
-      font-weight: 800;
-    }
-
-    .hero h1 span {
-      color: var(--primary);
-    }
-
-    .hero p {
-      color: var(--muted);
-      font-size: 1.08rem;
-      margin-bottom: 28px;
-      max-width: 600px;
-    }
-
-    @media (max-width: 860px) {
-      .hero p {
-        margin: 0 auto 28px;
-      }
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    @media (max-width: 860px) {
-      .hero-actions {
-        justify-content: center;
-      }
-    }
-
+    .hero h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.25; margin-bottom: 14px; font-weight: 800; }
+    .hero h1 span { color: var(--primary); }
+    .hero p { color: var(--muted); font-size: 1.06rem; margin-bottom: 24px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    @media (max-width: 860px) { .hero-actions { justify-content: center; } }
     .btn-primary {
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: white;
-      border: none;
-      padding: 13px 26px;
-      border-radius: 14px;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 1rem;
-      cursor: pointer;
-      text-decoration: none;
-      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.25);
-      transition: transform 0.2s, box-shadow 0.2s;
+      background: linear-gradient(135deg, var(--primary), var(--accent)); color: white; border: none;
+      padding: 13px 24px; border-radius: 14px; font-family: inherit; font-weight: 700;
+      text-decoration: none; cursor: pointer;
     }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 24px rgba(15, 118, 110, 0.3);
-    }
-
     .btn-secondary {
-      background: var(--surface);
-      color: var(--primary-dark);
-      border: 1.5px solid var(--border);
-      padding: 13px 24px;
-      border-radius: 14px;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 1rem;
-      cursor: pointer;
-      text-decoration: none;
-      transition: background 0.2s, border-color 0.2s;
+      background: var(--surface); color: var(--primary-dark); border: 1.5px solid var(--border);
+      padding: 13px 22px; border-radius: 14px; font-family: inherit; font-weight: 700;
+      text-decoration: none; cursor: pointer;
     }
-
-    .btn-secondary:hover {
-      background: #eaf7f4;
-      border-color: var(--primary-light);
-    }
-
     .tip-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 28px;
-      box-shadow: var(--shadow);
+      background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
+      padding: 26px; box-shadow: var(--shadow);
     }
-
-    .tip-card strong {
-      display: block;
-      font-size: 1.05rem;
-      color: var(--primary-dark);
-      margin-bottom: 8px;
-    }
-
-    .tip-card p {
-      color: var(--muted);
-      font-size: 0.96rem;
-      margin-bottom: 16px;
-    }
-
+    .tip-card strong { display: block; color: var(--primary-dark); margin-bottom: 8px; }
+    .tip-card p { color: var(--muted); margin-bottom: 14px; }
     .tip-refresh {
-      background: #e6f7f3;
-      color: var(--primary-dark);
-      border: 1px solid #bce8de;
-      padding: 8px 16px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
+      background: #e6f7f3; color: var(--primary-dark); border: 1px solid #bce8de;
+      padding: 8px 16px; border-radius: 10px; font-family: inherit; font-weight: 700; cursor: pointer;
     }
 
     /* Sections */
-    section {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 48px 20px;
-    }
-
-    .section-head {
-      text-align: center;
-      margin-bottom: 36px;
-    }
-
-    .section-head h2 {
-      font-size: clamp(1.5rem, 3vw, 2.1rem);
-      color: var(--text);
-      margin-bottom: 8px;
-      font-weight: 800;
-    }
-
-    .section-head p {
-      color: var(--muted);
-      max-width: 620px;
-      margin: 0 auto;
-    }
-
-    /* Stats Strip */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 18px;
-    }
-
+    section { max-width: 1120px; margin: 0 auto; padding: 40px 20px; }
+    .section-head { text-align: center; margin-bottom: 28px; }
+    .section-head h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; margin-bottom: 6px; }
+    .section-head p { color: var(--muted); }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
     .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      text-align: center;
-      box-shadow: var(--shadow);
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px; text-align: center; box-shadow: var(--shadow);
     }
+    .stat-number { font-size: 2rem; font-weight: 800; color: var(--primary); }
+    .stat-label { color: var(--muted); font-weight: 600; }
 
-    .stat-number {
-      font-size: 2rem;
-      font-weight: 800;
-      color: var(--primary);
-      line-height: 1.2;
-    }
-
-    .stat-label {
-      color: var(--muted);
-      font-size: 0.95rem;
-      font-weight: 600;
-      margin-top: 6px;
-    }
-
-    /* 5-Day Challenge */
     .challenge-wrapper {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 28px;
-      box-shadow: var(--shadow);
+      background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
+      padding: 26px; box-shadow: var(--shadow);
     }
-
     .weekend-banner {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      color: #92400e;
-      padding: 14px 16px;
-      border-radius: 14px;
-      font-weight: 700;
-      margin-bottom: 18px;
-      text-align: center;
+      background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
+      padding: 12px 16px; border-radius: 14px; font-weight: 700; margin-bottom: 16px; text-align: center;
     }
-
-    .completion-banner {
-      margin-top: 20px;
-      background: linear-gradient(135deg, #ecfdf5, #d1fae5);
-      border: 1.5px solid #34d399;
-      color: #065f46;
-      padding: 18px 20px;
-      border-radius: 16px;
-      text-align: center;
-      font-weight: 700;
-      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.12);
-    }
-
-    .completion-banner strong {
-      display: block;
-      font-size: 1.15rem;
-      margin-bottom: 4px;
-      color: #047857;
-    }
-
-    .progress-bar-wrap {
-      margin-bottom: 22px;
-    }
-
-    .progress-meta {
-      display: flex;
-      justify-content: space-between;
-      font-weight: 700;
-      font-size: 0.95rem;
-      margin-bottom: 8px;
-      color: var(--primary-dark);
-    }
-
-    .progress-track {
-      height: 12px;
-      background: #e2f1ed;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--primary), var(--accent));
-      border-radius: 999px;
-      transition: width 0.3s ease;
-    }
-
-    .challenge-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 14px;
-    }
-
+    .progress-bar-wrap { margin-bottom: 20px; }
+    .progress-meta { display: flex; justify-content: space-between; font-weight: 700; color: var(--primary-dark); margin-bottom: 8px; }
+    .progress-track { height: 12px; background: #e2f1ed; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width 0.3s ease; }
+    .challenge-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
     .challenge-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 14px 16px;
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      cursor: pointer;
-      transition: background 0.2s, border-color 0.2s;
-      user-select: none;
+      display: flex; align-items: flex-start; gap: 12px; padding: 14px;
+      border: 1.5px solid var(--border); border-radius: 14px; cursor: pointer;
+    }
+    .challenge-item.checked { background: #ecfdf5; border-color: var(--accent); }
+    .challenge-item.locked { opacity: 0.65; background: #f1f5f9; border-style: dashed; cursor: not-allowed; }
+    .challenge-day { font-weight: 800; color: var(--primary-dark); display: block; font-size: 0.9rem; }
+    .challenge-text { color: var(--muted); font-size: 0.92rem; }
+    .completion-banner {
+      margin-top: 18px; background: #ecfdf5; border: 1.5px solid #34d399; color: #065f46;
+      padding: 16px; border-radius: 16px; text-align: center; font-weight: 700;
     }
 
-    .challenge-item:hover {
-      background: #f4fbf9;
-      border-color: var(--primary-light);
+    /* Toast & Install Banner */
+    .toast-bar {
+      position: fixed; top: 76px; inset-inline: 16px; z-index: 1600;
+      max-width: 480px; margin: 0 auto; background: #ffffff; color: var(--text);
+      border: 1.5px solid var(--accent); border-radius: 14px; padding: 12px 16px;
+      box-shadow: var(--shadow); display: none; font-weight: 700; font-size: 0.92rem;
     }
-
-    .challenge-item.checked {
-      background: #ecfdf5;
-      border-color: var(--accent);
+    .toast-bar.show { display: block; }
+    .install-banner {
+      position: fixed; bottom: 16px; inset-inline: 16px; z-index: 1500;
+      max-width: 560px; margin: 0 auto; background: #0f2f2c; color: #ffffff;
+      border: 1px solid rgba(153, 246, 228, 0.3); border-radius: 18px;
+      padding: 14px 16px; box-shadow: 0 16px 40px rgba(15, 23, 42, 0.35);
+      display: none; gap: 12px; align-items: center; justify-content: space-between;
     }
+    .install-banner.show { display: flex; }
+    .install-banner-actions { display: flex; gap: 8px; flex-shrink: 0; }
 
-    .challenge-item.locked {
-      opacity: 0.65;
-      background: #f1f5f9;
-      border-style: dashed;
-      cursor: not-allowed;
-    }
-
-    .challenge-item input {
-      width: 20px;
-      height: 20px;
-      margin-top: 4px;
-      accent-color: var(--primary);
-      cursor: pointer;
-    }
-
-    .challenge-item.locked input {
-      cursor: not-allowed;
-    }
-
-    .challenge-day {
-      font-weight: 800;
-      color: var(--primary-dark);
-      font-size: 0.9rem;
-      display: block;
-    }
-
-    .challenge-text {
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    /* Hotspots Grid */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
-    }
-
-    .info-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow);
-      transition: transform 0.2s;
-    }
-
-    .info-card:hover {
-      transform: translateY(-4px);
-    }
-
-    .card-emoji {
-      font-size: 1.9rem;
-      margin-bottom: 12px;
-      display: inline-block;
-    }
-
-    .info-card h3 {
-      font-size: 1.15rem;
-      margin-bottom: 8px;
-      color: var(--text);
-    }
-
-    .info-card p {
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    /* Posters Placeholder */
-    .poster-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .poster-preview {
-      height: 180px;
-      background: linear-gradient(135deg, #d1fae5, #ccfbf1);
-      display: grid;
-      place-items: center;
-      color: var(--primary-dark);
-      font-weight: 800;
-      text-align: center;
-      padding: 20px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .poster-body {
-      padding: 18px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .poster-body h3 {
-      font-size: 1.05rem;
-      color: var(--text);
-    }
-
-    .poster-body p {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .poster-tag {
-      display: inline-block;
-      background: #e6f7f3;
-      color: var(--primary-dark);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      width: fit-content;
-    }
-
-    /* Footer */
     footer {
-      background: #0f2f2c;
-      color: #d1fae5;
-      padding: 40px 20px 28px;
-      margin-top: 40px;
-      text-align: center;
+      background: #0f2f2c; color: #d1fae5; padding: 36px 20px 24px; margin-top: 40px; text-align: center;
     }
-
-    footer h3 {
-      color: white;
-      margin-bottom: 8px;
-      font-size: 1.3rem;
-    }
-
-    footer p {
-      color: #99f6e4;
-      font-size: 0.95rem;
-      max-width: 560px;
-      margin: 0 auto 16px;
-    }
-
-    .footer-bottom {
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      padding-top: 16px;
-      margin-top: 20px;
-      font-size: 0.85rem;
-      color: rgba(255, 255, 255, 0.65);
-    }
+    footer p { color: #99f6e4; max-width: 560px; margin: 8px auto 14px; font-size: 0.95rem; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.12); padding-top: 14px; font-size: 0.85rem; color: rgba(255,255,255,0.65); }
   </style>
 </head>
 <body>
 
-  <!-- Layer 1: One-Time Pledge Modal -->
+  <!-- 1. تعهد الطالب (يظهر مرة واحدة) -->
   <div class="pledge-overlay hidden" id="pledgeOverlay" role="dialog" aria-modal="true" aria-labelledby="pledgeModalTitle">
     <div class="pledge-modal" id="pledgeModal">
       <div class="pledge-form-content">
@@ -814,11 +236,8 @@
         </div>
         <h2 id="pledgeModalTitle" data-i18n="pledgeTitle">تعهد الطالب</h2>
         <p data-i18n="pledgeDesc">قبل دخولك إلى المنصة، تعهّد بالمحافظة على نظافة صفك والممرات ورمي النفايات في الأماكن المخصصة لها.</p>
-        <button class="pledge-btn" onclick="acceptPledgeModal()" data-i18n="pledgeBtn">
-          ✋ أتعهد برمي النفايات في مكانها
-        </button>
+        <button class="pledge-btn" onclick="acceptPledgeModal()" data-i18n="pledgeBtn">✋ أتعهد برمي النفايات في مكانها</button>
       </div>
-
       <div class="pledge-thanks">
         <div class="thanks-check">✓</div>
         <h3 data-i18n="thanksTitle">شكراً لتعهدك!</h3>
@@ -827,21 +246,26 @@
     </div>
   </div>
 
-  <!-- Layer 2: Main Platform -->
+  <!-- 2. الهيدر + أزرار التثبيت والإشعارات الدائمة -->
   <header>
     <div class="nav-container">
       <a href="#" class="brand">
-        <span class="brand-icon">🌱</span>
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 512 512">
+            <path d="M256 76C175 140 136 238 158 340c10 46 38 82 78 104l12-26c-30-18-50-48-58-86-18-84 14-166 78-224 44 46 66 108 58 176l-18 144h32l16-136c14-110-20-214-106-296z" fill="#c81e1e"/>
+            <path d="M264 76c74 64 114 156 104 256-7 66-38 118-88 152l16 24c58-40 94-100 102-174 11-112-34-224-134-282z" fill="#15803d"/>
+          </svg>
+        </span>
         <span>Green Vision OHS</span>
       </a>
       <nav>
         <a href="#stats" data-i18n="navImpact">الأثر</a>
         <a href="#challenge" data-i18n="navChallenge">تحدي 5 أيام</a>
-        <a href="#hotspots" data-i18n="navHotspots">الأماكن المهمة</a>
-        <a href="#posters" data-i18n="navPosters">البوسترات</a>
       </nav>
       <div class="header-actions">
         <div class="header-streak" id="headerStreak">🔥 0</div>
+        <button class="install-btn" id="headerInstallBtn" onclick="openInstallGuide()">📲 تثبيت</button>
+        <button class="install-btn" id="notifyBtn" onclick="requestNotificationsPermission()">🔔 إشعارات</button>
         <button class="lang-btn" id="langToggle" onclick="toggleLanguage()">English</button>
       </div>
     </div>
@@ -852,15 +276,12 @@
     <div>
       <div class="badge" data-i18n="badge">ثانوية العلماء للمتفوقين — بغداد • The Earth Prize 2027</div>
       <h1 data-i18n="heroTitle">معاً نحو مدرسة أنظف <span>بعادات يومية بسيطة</span></h1>
-      <p data-i18n="heroDesc">
-        مبادرة طلابية تهدف لتحويل النظافة في مدرستنا إلى عادة يومية سهلة ومستمرة، عبر التوعية العملية، والبوسترات، والتقاط النفايات الصغيرة في طريقنا دون الحاجة لمحاضرات طويلة.
-      </p>
+      <p data-i18n="heroDesc">مبادرة طلابية تهدف لتحويل النظافة في مدرستنا إلى عادة يومية سهلة ومستمرة عبر التحدي اليومي والتذكير العملي.</p>
       <div class="hero-actions">
         <a href="#challenge" class="btn-primary" data-i18n="heroBtn1">ابدأ تحدي النظافة</a>
-        <a href="#hotspots" class="btn-secondary" data-i18n="heroBtn2">اكتشف النقاط المهمة</a>
+        <button class="btn-secondary" onclick="openInstallGuide()">إضافة للشاشة الرئيسية</button>
       </div>
     </div>
-
     <div class="tip-card">
       <strong data-i18n="tipHeading">💡 نصيحة بيئية سريعة</strong>
       <p id="dailyTip"></p>
@@ -871,188 +292,79 @@
   <!-- Stats -->
   <section id="stats">
     <div class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-number">5</div>
-        <div class="stat-label" data-i18n="stat1">أعضاء الفريق الطلابي</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-number">5</div>
-        <div class="stat-label" data-i18n="stat2">أيام الدوام في التحدي</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-number">~180</div>
-        <div class="stat-label" data-i18n="stat3">يوم دوام تقريبي بالسنة</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-number" id="streakStatNumber">0</div>
-        <div class="stat-label" data-i18n="stat5">ستريك متتالي</div>
-      </div>
+      <div class="stat-card"><div class="stat-number">5</div><div class="stat-label" data-i18n="stat1">أعضاء الفريق الطلابي</div></div>
+      <div class="stat-card"><div class="stat-number">5</div><div class="stat-label" data-i18n="stat2">أيام الدوام في التحدي</div></div>
+      <div class="stat-card"><div class="stat-number">~180</div><div class="stat-label" data-i18n="stat3">يوم دوام تقريبي بالسنة</div></div>
+      <div class="stat-card"><div class="stat-number" id="streakStatNumber">0</div><div class="stat-label" data-i18n="stat5">ستريك متتالي</div></div>
     </div>
   </section>
 
-  <!-- 5-Day Challenge -->
+  <!-- Challenge -->
   <section id="challenge">
     <div class="section-head">
       <h2 data-i18n="challengeTitle">تحدي الـ 5 أيام للنظافة (الأحد – الخميس)</h2>
-      <p data-i18n="challengeDesc">يتجدد أسبوعياً ويُفتح كل يوم في موعده. علامات الصح تُحفظ تلقائياً في متصفحك لهذا الأسبوع.</p>
+      <p data-i18n="challengeDesc">يتجدد أسبوعياً ويُفتح كل يوم في موعده. علامات الصح تُحفظ تلقائياً في متصفحك.</p>
     </div>
-
     <div class="challenge-wrapper">
       <div id="weekendBanner"></div>
-
       <div class="progress-bar-wrap">
         <div class="progress-meta">
           <span data-i18n="progressLabel">تقدمك في التحدي</span>
           <span id="progressText">0 / 5</span>
         </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="progressFill"></div>
-        </div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
       </div>
-
       <div class="challenge-list" id="challengeList"></div>
       <div id="completionBanner"></div>
     </div>
   </section>
 
-  <!-- Hotspots -->
-  <section id="hotspots">
-    <div class="section-head">
-      <h2 data-i18n="hotspotsTitle">الأماكن التي تحتاج انتباهنا في المدرسة</h2>
-      <p data-i18n="hotspotsDesc">تركيزنا على المناطق التي تتجمع فيها الأوساخ الصغيرة عادةً لتبقى المدرسة نظيفة طوال الدوام.</p>
-    </div>
-
-    <div class="cards-grid">
-      <div class="info-card">
-        <span class="card-emoji">🏫</span>
-        <h3 data-i18n="spot1Title">الممرات بعد الفرصة</h3>
-        <p data-i18n="spot1Desc">أغلفة الحلويات والأوراق الصغيرة تتراكم سريعاً عند المداخل. التقط قطعة واحدة في طريقك وألقِها في أقرب سلة.</p>
-      </div>
-      <div class="info-card">
-        <span class="card-emoji">🪑</span>
-        <h3 data-i18n="spot2Title">الرحلات والصفوف</h3>
-        <p data-i18n="spot2Desc">تأكد قبل خروجك في نهاية الدوام أن مكانك وتحت رحلتك نظيف تماماً وخالٍ من الأوراق أو المناديل.</p>
-      </div>
-      <div class="info-card">
-        <span class="card-emoji">🥤</span>
-        <h3 data-i18n="spot3Title">قرب المقصف والساحة</h3>
-        <p data-i18n="spot3Desc">أكثر مكان تتواجد فيه قناني الماء والأكواب. استخدام السلات القريبة يقلل من الفوضى البصرية بشكل فوري.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Posters -->
-  <section id="posters">
-    <div class="section-head">
-      <h2 data-i18n="postersTitle">ركن البوسترات والتوعية</h2>
-      <p data-i18n="postersDesc">المواد التوعوية التي يطورها فريقنا لتذكير الطلاب بأهمية الحفاظ على بيئة المدرسة.</p>
-    </div>
-
-    <div class="cards-grid">
-      <div class="poster-card">
-        <div class="poster-preview" data-i18n="poster1Preview">«خطوة صغيرة كل يوم... تصنع مدرسة أجمل»</div>
-        <div class="poster-body">
-          <div>
-            <h3 data-i18n="poster1Title">بوستر النظافة اليومية</h3>
-            <p data-i18n="poster1Desc">يذكّر الطلاب برمي النفايات في السلة وعدم ترك الأوراق في الممرات.</p>
-          </div>
-          <span class="poster-tag" data-i18n="posterStatus1">متوفر / قيد الطباعة</span>
-        </div>
-      </div>
-
-      <div class="poster-card">
-        <div class="poster-preview" data-i18n="poster2Preview">«مكانك يعكس وعيك»</div>
-        <div class="poster-body">
-          <div>
-            <h3 data-i18n="poster2Title">بوستر الصفوف والرحلات</h3>
-            <p data-i18n="poster2Desc">رسالة قصيرة تُعلّق داخل الصف لتشجيع الطلاب على ترك رحلاتهم نظيفة.</p>
-          </div>
-          <span class="poster-tag" data-i18n="posterStatus2">قيد التطوير</span>
-        </div>
-      </div>
-
-      <div class="poster-card">
-        <div class="poster-preview" data-i18n="poster3Preview">«لا ترمِها... التقطها»</div>
-        <div class="poster-body">
-          <div>
-            <h3 data-i18n="poster3Title">بوستر الساحة والمقصف</h3>
-            <p data-i18n="poster3Desc">يوجه الطلاب للتخلص السليم من قناني الماء وأغلفة الطعام بعد الفرصة.</p>
-          </div>
-          <span class="poster-tag" data-i18n="posterStatus3">خطة المرحلة القادمة</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
   <footer>
     <h3>Green Vision OHS</h3>
-    <p data-i18n="footerDesc">
-      مبادرة طلابية مستقلة في ثانوية العلماء للمتفوقين (بغداد، العراق) — مشاركة في مسابقة The Earth Prize 2027.
-    </p>
-    <div class="footer-bottom">
-      © 2026 Green Vision OHS — Built for a cleaner school environment.
-    </div>
+    <p data-i18n="footerDesc">مبادرة طلابية مستقلة في ثانوية العلماء للمتفوقين (بغداد، العراق) — مشاركة في مسابقة The Earth Prize 2027.</p>
+    <div class="footer-bottom">© 2026 Green Vision OHS</div>
   </footer>
+
+  <!-- شريط الإشعارات ونافذة التثبيت -->
+  <div class="toast-bar" id="toastBar" role="status" aria-live="polite"></div>
+  <div class="install-banner" id="installBanner">
+    <div>
+      <strong style="display:block;font-size:0.95rem;">أضف Green Vision إلى شاشتك الرئيسية</strong>
+      <span id="installHintText" style="font-size:0.84rem;color:#99f6e4;">افتح الرابط في Chrome أو Safari ثم اختر «إضافة إلى الشاشة الرئيسية».</span>
+    </div>
+    <div class="install-banner-actions">
+      <button class="lang-btn" id="bannerInstallAction" onclick="triggerInstall()">إضافة</button>
+      <button class="modal-lang-btn" onclick="hideInstallBanner()">إغلاق</button>
+    </div>
+  </div>
 
   <script>
     const translations = {
       ar: {
-        navImpact: "الأثر",
-        navChallenge: "تحدي 5 أيام",
-        navHotspots: "الأماكن المهمة",
-        navPosters: "البوسترات",
+        navImpact: "الأثر", navChallenge: "تحدي 5 أيام",
         badge: "ثانوية العلماء للمتفوقين — بغداد • The Earth Prize 2027",
         heroTitle: "معاً نحو مدرسة أنظف <span>بعادات يومية بسيطة</span>",
-        heroDesc: "مبادرة طلابية تهدف لتحويل النظافة في مدرستنا إلى عادة يومية سهلة ومستمرة، عبر التوعية العملية، والبوسترات، والتقاط النفايات الصغيرة في طريقنا دون الحاجة لمحاضرات طويلة.",
+        heroDesc: "مبادرة طلابية تهدف لتحويل النظافة في مدرستنا إلى عادة يومية سهلة ومستمرة عبر التحدي اليومي والتذكير العملي.",
         heroBtn1: "ابدأ تحدي النظافة",
-        heroBtn2: "اكتشف النقاط المهمة",
         pledgeTitle: "تعهد الطالب",
         pledgeDesc: "قبل دخولك إلى المنصة، تعهّد بالمحافظة على نظافة صفك والممرات ورمي النفايات في الأماكن المخصصة لها.",
         pledgeBtn: "✋ أتعهد برمي النفايات في مكانها",
         thanksTitle: "شكراً لتعهدك!",
         thanksMsg: "كل خطوة صغيرة منك تصنع فرقاً حقيقياً في مدرستنا.",
-        tipHeading: "💡 نصيحة بيئية سريعة",
-        tipNext: "نصيحة أخرى",
-        stat1: "أعضاء الفريق الطلابي",
-        stat2: "أيام الدوام في التحدي",
-        stat3: "يوم دوام تقريبي بالسنة",
-        stat5: "ستريك متتالي",
+        tipHeading: "💡 نصيحة بيئية سريعة", tipNext: "نصيحة أخرى",
+        stat1: "أعضاء الفريق الطلابي", stat2: "أيام الدوام في التحدي", stat3: "يوم دوام تقريبي بالسنة", stat5: "ستريك متتالي",
         challengeTitle: "تحدي الـ 5 أيام للنظافة (الأحد – الخميس)",
-        challengeDesc: "يتجدد أسبوعياً ويُفتح كل يوم في موعده. علامات الصح تُحفظ تلقائياً في متصفحك لهذا الأسبوع.",
+        challengeDesc: "يتجدد أسبوعياً ويُفتح كل يوم في موعده. علامات الصح تُحفظ تلقائياً في متصفحك.",
         progressLabel: "تقدمك في التحدي",
         weekendMsg: "اليوم عطلة نهاية الأسبوع (الجمعة / السبت) — الستريك مجمّد وثابت حتى الأحد الساعة 12:00 صباحاً.",
         lockedLabel: "مقفول حتى يومه",
         doneTitle: "🌟 كفو! أكملت التحدي 5/5 لهذا الأسبوع",
         doneQuote: "«الوعي الحقيقي ليس في الكلمات، بل في أثرٍ نظيف تتركه وراءك كل يوم.»",
-        hotspotsTitle: "الأماكن التي تحتاج انتباهنا في المدرسة",
-        hotspotsDesc: "تركيزنا على المناطق التي تتجمع فيها الأوساخ الصغيرة عادةً لتبقى المدرسة نظيفة طوال الدوام.",
-        spot1Title: "الممرات بعد الفرصة",
-        spot1Desc: "أغلفة الحلويات والأوراق الصغيرة تتراكم سريعاً عند المداخل. التقط قطعة واحدة في طريقك وألقِها في أقرب سلة.",
-        spot2Title: "الرحلات والصفوف",
-        spot2Desc: "تأكد قبل خروجك في نهاية الدوام أن مكانك وتحت رحلتك نظيف تماماً وخالٍ من الأوراق أو المناديل.",
-        spot3Title: "قرب المقصف والساحة",
-        spot3Desc: "أكثر مكان تتواجد فيه قناني الماء والأكواب. استخدام السلات القريبة يقلل من الفوضى البصرية بشكل فوري.",
-        postersTitle: "ركن البوسترات والتوعية",
-        postersDesc: "المواد التوعوية التي يطورها فريقنا لتذكير الطلاب بأهمية الحفاظ على بيئة المدرسة.",
-        poster1Preview: "«خطوة صغيرة كل يوم... تصنع مدرسة أجمل»",
-        poster1Title: "بوستر النظافة اليومية",
-        poster1Desc: "يذكّر الطلاب برمي النفايات في السلة وعدم ترك الأوراق في الممرات.",
-        posterStatus1: "متوفر / قيد الطباعة",
-        poster2Preview: "«مكانك يعكس وعيك»",
-        poster2Title: "بوستر الصفوف والرحلات",
-        poster2Desc: "رسالة قصيرة تُعلّق داخل الصف لتشجيع الطلاب على ترك رحلاتهم نظيفة.",
-        posterStatus2: "قيد التطوير",
-        poster3Preview: "«لا ترمِها... التقطها»",
-        poster3Title: "بوستر الساحة والمقصف",
-        poster3Desc: "يوجه الطلاب للتخلص السليم من قناني الماء وأغلفة الطعام بعد الفرصة.",
-        posterStatus3: "خطة المرحلة القادمة",
         footerDesc: "مبادرة طلابية مستقلة في ثانوية العلماء للمتفوقين (بغداد، العراق) — مشاركة في مسابقة The Earth Prize 2027.",
         tips: [
           "إذا لم تجد سلة نفايات قريبة، احتفظ بالورقة الصغيرة في حقيبتك حتى تصل إلى أقرب سلة.",
           "البدء بصفّك ورحلتك هو أسهل طريقة لإحداث تغيير حقيقي في بيئة المدرسة.",
-          "التقاط قطعة نفايات واحدة فقط يومياً من طريقك يعلّم الآخرين بالموقف أكثر من الكلام.",
-          "إعادة استخدام قنينة الماء يقلل عشرات القناني البلاستيكية شهرياً."
+          "التقاط قطعة نفايات واحدة فقط يومياً من طريقك يعلّم الآخرين بالموقف أكثر من الكلام."
         ],
         challenges: [
           { day: "الأحد", text: "لا تترك أي ورقة على رحلتك أو تحتها عند نهاية الدوام." },
@@ -1063,68 +375,37 @@
         ]
       },
       en: {
-        navImpact: "Impact",
-        navChallenge: "5-Day Challenge",
-        navHotspots: "Hotspots",
-        navPosters: "Posters",
-        badge: "Scholars High School for Outstanding Students — Baghdad • The Earth Prize 2027",
+        navImpact: "Impact", navChallenge: "5-Day Challenge",
+        badge: "Scholars High School — Baghdad • The Earth Prize 2027",
         heroTitle: "Toward a Cleaner School with <span>Simple Daily Habits</span>",
-        heroDesc: "A student-led initiative turning school cleanliness into an easy, repeatable daily habit through practical awareness, posters, and picking up small litter along our walking paths.",
+        heroDesc: "A student-led initiative turning school cleanliness into an easy daily habit.",
         heroBtn1: "Start the Challenge",
-        heroBtn2: "Explore Hotspots",
         pledgeTitle: "Student Pledge",
-        pledgeDesc: "Before entering the platform, pledge to keep your classroom and hallways clean and use the trash bins.",
+        pledgeDesc: "Before entering the platform, pledge to keep your classroom and hallways clean.",
         pledgeBtn: "✋ I pledge to put litter in the bin",
         thanksTitle: "Thank you for pledging!",
-        thanksMsg: "Every small step from you makes a real difference in our school.",
-        tipHeading: "💡 Quick Eco Tip",
-        tipNext: "Next tip",
-        stat1: "Student Team Members",
-        stat2: "School Days in Challenge",
-        stat3: "Approx. School Days/Year",
-        stat5: "Active Streak",
+        thanksMsg: "Every small step from you makes a real difference.",
+        tipHeading: "💡 Quick Eco Tip", tipNext: "Next tip",
+        stat1: "Student Team Members", stat2: "School Days in Challenge", stat3: "Approx. School Days/Year", stat5: "Active Streak",
         challengeTitle: "5-Day Cleanliness Challenge (Sun – Thu)",
-        challengeDesc: "Resets weekly and unlocks day by day. Your checkmarks are saved automatically for this week.",
+        challengeDesc: "Resets weekly and unlocks day by day.",
         progressLabel: "Your Progress",
-        weekendMsg: "Weekend break (Friday / Saturday) — streak is frozen until Sunday 12:00 AM.",
+        weekendMsg: "Weekend break — streak is frozen until Sunday 12:00 AM.",
         lockedLabel: "Locked until its day",
         doneTitle: "🌟 Amazing! You completed 5/5 this week",
-        doneQuote: "“True awareness isn’t just words—it’s the clean mark you leave behind every day.”",
-        hotspotsTitle: "Key Areas That Need Our Attention",
-        hotspotsDesc: "Focusing on the school spaces where small litter usually builds up so our campus stays clean all day.",
-        spot1Title: "Hallways After Break",
-        spot1Desc: "Snack wrappers and small papers build up quickly near entrances. Pick up one piece on your way to the bin.",
-        spot2Title: "Desks & Classrooms",
-        spot2Desc: "Before leaving at the end of the day, check that your desk and the floor around it are completely clean.",
-        spot3Title: "Near Canteen & Yard",
-        spot3Desc: "The main area for bottles and cups. Using nearby bins reduces visual clutter immediately.",
-        postersTitle: "Awareness Posters Hub",
-        postersDesc: "Visual materials developed by our team to remind students to care for our school environment.",
-        poster1Preview: "“One small step daily… creates a better school”",
-        poster1Title: "Daily Cleanliness Poster",
-        poster1Desc: "Reminds students to use trash bins and keep hallways free of litter.",
-        posterStatus1: "Ready / Printing",
-        poster2Preview: "“Your space reflects your awareness”",
-        poster2Title: "Classroom & Desk Poster",
-        poster2Desc: "A short classroom reminder encouraging students to leave their desks clean.",
-        posterStatus2: "In Development",
-        poster3Preview: "“Don’t drop it… pick it up”",
-        poster3Title: "Yard & Canteen Poster",
-        poster3Desc: "Guides students to dispose of bottles and food wrappers properly after break.",
-        posterStatus3: "Next Phase Plan",
-        footerDesc: "An independent student initiative at Scholars High School for Outstanding Students (Baghdad, Iraq) — participating in The Earth Prize 2027.",
+        doneQuote: "“True awareness is the clean mark you leave behind every day.”",
+        footerDesc: "An independent student initiative at Scholars High School (Baghdad, Iraq).",
         tips: [
-          "If there is no bin nearby, keep the small wrapper in your bag until you reach the closest bin.",
-          "Starting with your own desk is the easiest way to make a real change at school.",
-          "Picking up just one piece of litter a day teaches others more by example than words.",
-          "Reusing a water bottle can save dozens of plastic bottles every single month."
+          "Keep small wrappers in your bag until you reach a bin.",
+          "Starting with your own desk is the easiest way to make a change.",
+          "Picking up one piece of litter daily leads by example."
         ],
         challenges: [
-          { day: "Sunday", text: "Leave no paper on or under your desk at the end of the day." },
-          { day: "Monday", text: "Pick up one piece of litter in the hallway and throw it in a bin." },
-          { day: "Tuesday", text: "Bring a reusable water bottle to school if you can." },
-          { day: "Wednesday", text: "Throw food wrappers directly into the bin after break." },
-          { day: "Thursday", text: "Kindly remind a friend if they forget a wrapper or bottle." }
+          { day: "Sunday", text: "Leave no paper on or under your desk." },
+          { day: "Monday", text: "Pick up one piece of litter in the hallway." },
+          { day: "Tuesday", text: "Bring a reusable water bottle if possible." },
+          { day: "Wednesday", text: "Throw food wrappers directly into the bin." },
+          { day: "Thursday", text: "Kindly remind a friend if they forget litter." }
         ]
       }
     };
@@ -1132,15 +413,106 @@
     let currentLang = localStorage.getItem('gv_lang') || 'ar';
     let tipIndex = 0;
     let isPledgeClosing = false;
+    let deferredInstallPrompt = null;
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    function showToast(msg) {
+      const bar = document.getElementById('toastBar');
+      bar.textContent = msg;
+      bar.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => bar.classList.remove('show'), 4500);
+    }
+
+    function hideInstallBanner() {
+      document.getElementById('installBanner').classList.remove('show');
+    }
+
+    function openInstallGuide() {
+      const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      const hint = document.getElementById('installHintText');
+      const actionBtn = document.getElementById('bannerInstallAction');
+
+      if (deferredInstallPrompt) {
+        hint.textContent = 'اضغط «إضافة» لتثبيت المنصة على شاشتك الرئيسية مباشرة.';
+        actionBtn.textContent = 'إضافة';
+      } else if (isIOS) {
+        hint.textContent = 'على Safari: اضغط زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية».';
+        actionBtn.textContent = 'نسخ الرابط';
+      } else {
+        hint.textContent = 'إذا كنت داخل تطبيق المنصة، افتح الرابط في Chrome ثم اختر «إضافة إلى الشاشة الرئيسية».';
+        actionBtn.textContent = 'نسخ الرابط';
+      }
+      document.getElementById('installBanner').classList.add('show');
+    }
+
+    async function triggerInstall() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        hideInstallBanner();
+        if (choice.outcome === 'accepted') {
+          sendLocalNotification('Green Vision OHS', 'تمت إضافة المنصة إلى شاشتك الرئيسية بنجاح.');
+        }
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        showToast('تم نسخ الرابط — الصقه في Chrome أو Safari لإضافته للشاشة الرئيسية.');
+      } catch {
+        showToast('افتح الرابط في متصفح Chrome أو Safari لإضافته للشاشة الرئيسية.');
+      }
+    }
+
+    async function requestNotificationsPermission() {
+      if (!('Notification' in window)) {
+        showToast('متصفحك لا يدعم الإشعارات، سنعرض لك التذكيرات داخل الصفحة.');
+        return;
+      }
+      const permission = await Notification.requestPermission();
+      if (permission === 'granted') {
+        localStorage.setItem('gv_notify_enabled', 'true');
+        sendLocalNotification('تفعيل إشعارات Green Vision', 'سنذكّرك بتحدي الـ 5 أيام والستريك.');
+      } else {
+        showToast('لم يتم تفعيل الإشعارات؛ يمكنك تفعيلها لاحقاً من إعدادات المتصفح.');
+      }
+    }
+
+    async function sendLocalNotification(title, body) {
+      showToast(`${title}: ${body}`);
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+      try {
+        const reg = await navigator.serviceWorker?.ready;
+        if (reg && reg.showNotification) {
+          await reg.showNotification(title, { body });
+          return;
+        }
+      } catch {}
+      new Notification(title, { body });
+    }
+
+    function scheduleDailyChallengeReminder() {
+      const { isWeekend, maxUnlockedIndex, weekKey } = getIraqSchoolWeekInfo();
+      if (isWeekend || maxUnlockedIndex < 0) return;
+      const checked = getCheckedDays(weekKey);
+      const todayKey = `${weekKey}_day_${maxUnlockedIndex}`;
+      if (!checked.includes(maxUnlockedIndex) && !localStorage.getItem(todayKey)) {
+        localStorage.setItem(todayKey, 'shown');
+        sendLocalNotification('تحدي اليوم بانتظارك', 'سجّل إنجازك اليومي للحفاظ على الستريك.');
+      }
+    }
 
     function initPledgeLayer() {
       const pledged = localStorage.getItem('gv_pledged') === 'true';
       const overlay = document.getElementById('pledgeOverlay');
       const modal = document.getElementById('pledgeModal');
-
       modal.classList.remove('confirmed');
       isPledgeClosing = false;
-
       if (!pledged) {
         overlay.classList.remove('hidden');
         document.body.classList.add('modal-open');
@@ -1153,17 +525,14 @@
     function acceptPledgeModal() {
       if (isPledgeClosing) return;
       isPledgeClosing = true;
-
       localStorage.setItem('gv_pledged', 'true');
-      const modal = document.getElementById('pledgeModal');
-      const overlay = document.getElementById('pledgeOverlay');
-
-      modal.classList.add('confirmed');
-
+      document.getElementById('pledgeModal').classList.add('confirmed');
       setTimeout(() => {
-        overlay.classList.add('hidden');
+        document.getElementById('pledgeOverlay').classList.add('hidden');
         document.body.classList.remove('modal-open');
-      }, 1400);
+        openInstallGuide();
+        scheduleDailyChallengeReminder();
+      }, 1200);
     }
 
     function applyLanguage(lang) {
@@ -1171,80 +540,55 @@
       localStorage.setItem('gv_lang', lang);
       document.documentElement.lang = lang;
       document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-
-      const toggleLabel = lang === 'ar' ? 'English' : 'العربية';
-      document.getElementById('langToggle').textContent = toggleLabel;
-      document.getElementById('modalLangToggle').textContent = toggleLabel;
-
+      const label = lang === 'ar' ? 'English' : 'العربية';
+      document.getElementById('langToggle').textContent = label;
+      document.getElementById('modalLangToggle').textContent = label;
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
-        if (translations[lang][key]) {
-          el.innerHTML = translations[lang][key];
-        }
+        if (translations[lang][key]) el.innerHTML = translations[lang][key];
       });
-
       renderTip();
       renderChallenges();
     }
 
-    function toggleLanguage() {
-      applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
-    }
-
+    function toggleLanguage() { applyLanguage(currentLang === 'ar' ? 'en' : 'ar'); }
     function renderTip() {
       const tips = translations[currentLang].tips;
       document.getElementById('dailyTip').textContent = tips[tipIndex % tips.length];
     }
-
-    function nextTip() {
-      tipIndex++;
-      renderTip();
-    }
+    function nextTip() { tipIndex++; renderTip(); }
 
     function getIraqSchoolWeekInfo() {
       const now = new Date();
       const jsDay = now.getDay();
-
       const sundayStart = new Date(now);
       sundayStart.setHours(0, 0, 0, 0);
       sundayStart.setDate(now.getDate() - jsDay);
-
       const weekKey = `gv_week_${sundayStart.getFullYear()}_${sundayStart.getMonth() + 1}_${sundayStart.getDate()}`;
       const isWeekend = (jsDay === 5 || jsDay === 6);
       const maxUnlockedIndex = isWeekend ? -1 : Math.min(jsDay, 4);
-
       return { weekKey, isWeekend, maxUnlockedIndex };
     }
 
     function getCheckedDays(weekKey) {
-      try {
-        return JSON.parse(localStorage.getItem(weekKey) || '[]');
-      } catch {
-        return [];
-      }
+      try { return JSON.parse(localStorage.getItem(weekKey) || '[]'); } catch { return []; }
     }
 
     function calculateStreak(checkedDays, totalDays) {
       let streak = 0;
       for (let i = 0; i < totalDays; i++) {
-        if (checkedDays.includes(i)) {
-          streak++;
-        } else {
-          break;
-        }
+        if (checkedDays.includes(i)) streak++; else break;
       }
       return streak;
     }
 
     function getEffectiveStreak(weekKey, isWeekend, checkedDays, totalDays) {
       const currentWeekStreak = calculateStreak(checkedDays, totalDays);
-
       if (!isWeekend) {
         localStorage.setItem('gv_frozen_streak_week', weekKey);
         localStorage.setItem('gv_frozen_streak_value', String(currentWeekStreak));
         return currentWeekStreak;
       }
-
       const savedWeek = localStorage.getItem('gv_frozen_streak_week');
       const savedValue = parseInt(localStorage.getItem('gv_frozen_streak_value') || '0', 10);
       return savedWeek === weekKey ? savedValue : currentWeekStreak;
@@ -1259,28 +603,15 @@
       const { weekKey, isWeekend, maxUnlockedIndex } = getIraqSchoolWeekInfo();
       const checked = getCheckedDays(weekKey).filter(i => i >= 0 && i < items.length);
 
-      banner.innerHTML = isWeekend
-        ? `<div class="weekend-banner">${translations[currentLang].weekendMsg}</div>`
-        : '';
-
+      banner.innerHTML = isWeekend ? `<div class="weekend-banner">${translations[currentLang].weekendMsg}</div>` : '';
       list.innerHTML = items.map((item, idx) => {
         const isUnlocked = !isWeekend && idx <= maxUnlockedIndex;
         const isChecked = checked.includes(idx);
-        const lockedClass = !isUnlocked ? 'locked' : '';
-        const checkedClass = isChecked ? 'checked' : '';
-
         return `
-          <label class="challenge-item ${checkedClass} ${lockedClass}">
-            <input
-              type="checkbox"
-              ${isChecked ? 'checked' : ''}
-              ${!isUnlocked ? 'disabled' : ''}
-              onchange="toggleChallenge(${idx})"
-            />
+          <label class="challenge-item ${isChecked ? 'checked' : ''} ${!isUnlocked ? 'locked' : ''}">
+            <input type="checkbox" ${isChecked ? 'checked' : ''} ${!isUnlocked ? 'disabled' : ''} onchange="toggleChallenge(${idx})" />
             <div>
-              <span class="challenge-day">
-                ${item.day} ${!isUnlocked ? `🔒 (${translations[currentLang].lockedLabel})` : ''}
-              </span>
+              <span class="challenge-day">${item.day} ${!isUnlocked ? `🔒 (${translations[currentLang].lockedLabel})` : ''}</span>
               <span class="challenge-text">${item.text}</span>
             </div>
           </label>
@@ -1288,36 +619,24 @@
       }).join('');
 
       const doneCount = checked.length;
-      const percent = Math.round((doneCount / items.length) * 100);
       document.getElementById('progressText').textContent = `${doneCount} / ${items.length}`;
-      document.getElementById('progressFill').style.width = `${percent}%`;
+      document.getElementById('progressFill').style.width = `${Math.round((doneCount / items.length) * 100)}%`;
 
       const streak = getEffectiveStreak(weekKey, isWeekend, checked, items.length);
       document.getElementById('streakStatNumber').textContent = streak;
-
       headerStreak.classList.toggle('frozen', isWeekend);
       headerStreak.textContent = isWeekend ? `❄️ ${streak}` : `🔥 ${streak}`;
 
       completionBanner.innerHTML = doneCount === items.length
-        ? `
-          <div class="completion-banner">
-            <strong>${translations[currentLang].doneTitle}</strong>
-            <span>${translations[currentLang].doneQuote}</span>
-          </div>
-        `
+        ? `<div class="completion-banner"><strong>${translations[currentLang].doneTitle}</strong><span>${translations[currentLang].doneQuote}</span></div>`
         : '';
     }
 
     function toggleChallenge(idx) {
       const { weekKey, isWeekend, maxUnlockedIndex } = getIraqSchoolWeekInfo();
       if (isWeekend || idx > maxUnlockedIndex) return;
-
       let checked = getCheckedDays(weekKey);
-      if (checked.includes(idx)) {
-        checked = checked.filter(i => i !== idx);
-      } else {
-        checked.push(idx);
-      }
+      checked = checked.includes(idx) ? checked.filter(i => i !== idx) : [...checked, idx];
       localStorage.setItem(weekKey, JSON.stringify(checked));
       renderChallenges();
     }
@@ -1333,3 +652,4 @@
   </script>
 </body>
 </html>
+```
