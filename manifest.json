@@ -1,21 +1,23 @@
 {
+  "id": "./index.html",
   "name": "Green Vision OHS",
   "short_name": "Green Vision",
   "description": "مبادرة طلابية لمدرسة أنظف بعادات يومية بسيطة",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#f4faf8",
+  "orientation": "portrait",
+  "lang": "ar",
+  "dir": "rtl",
+  "background_color": "#ffffff",
   "theme_color": "#0f766e",
   "icons": [
     {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%23ffffff'/%3E%3Cpath d='M256 76C175 140 136 238 158 340c10 46 38 82 78 104l12-26c-30-18-50-48-58-86-18-84 14-166 78-224 44 46 66 108 58 176l-18 144h32l16-136c14-110-20-214-106-296z' fill='%23c81e1e'/%3E%3Cpath d='M264 76c74 64 114 156 104 256-7 66-38 118-88 152l16 24c58-40 94-100 102-174 11-112-34-224-134-282z' fill='%2315803d'/%3E%3C/svg%3E",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
     }
   ]
 }
+
