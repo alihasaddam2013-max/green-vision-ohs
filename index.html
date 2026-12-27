@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Green Vision OHS | رؤية خضراء</title>
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
-  <link rel="apple-touch-icon" href="./icon-512.png" />
   <meta name="theme-color" content="#0f766e" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -660,13 +658,19 @@
         showToast('متصفحك لا يدعم الإشعارات، سنعرض لك التذكيرات داخل الصفحة.');
         return;
       }
-      const permission = await Notification.requestPermission();
-      if (permission === 'granted') {
+      if (Notification.permission === 'granted') {
         localStorage.setItem('gv_notify_enabled', 'true');
-        sendLocalNotification('تفعيل إشعارات Green Vision', 'سنذكّرك بتحدي الـ 5 أيام والستريك.');
-      } else {
-        showToast('لم يتم تفعيل الإشعارات؛ يمكنك تفعيلها لاحقاً من إعدادات المتصفح.');
+        return;
       }
+      try {
+        const permission = await Notification.requestPermission();
+        if (permission === 'granted') {
+          localStorage.setItem('gv_notify_enabled', 'true');
+          sendLocalNotification('تفعيل إشعارات Green Vision', 'سنذكّرك بتحدي الـ 5 أيام والستريك.');
+        } else {
+          showToast('لم يتم تفعيل الإشعارات؛ يمكنك تفعيلها لاحقاً من إعدادات المتصفح.');
+        }
+      } catch {}
     }
 
     async function sendLocalNotification(title, body) {
@@ -706,14 +710,20 @@
         overlay.classList.add('hidden');
         document.body.classList.remove('modal-open');
         trackUniqueDevice();
+        if (localStorage.getItem('gv_notify_prompted') !== 'true') {
+          localStorage.setItem('gv_notify_prompted', 'true');
+          requestNotificationsPermission();
+        }
       }
     }
 
-    function acceptPledgeModal() {
+    async function acceptPledgeModal() {
       if (isPledgeClosing) return;
       isPledgeClosing = true;
       localStorage.setItem('gv_pledged', 'true');
+      localStorage.setItem('gv_notify_prompted', 'true');
       trackUniqueDevice();
+      await requestNotificationsPermission();
       document.getElementById('pledgeModal').classList.add('confirmed');
       setTimeout(() => {
         document.getElementById('pledgeOverlay').classList.add('hidden');
