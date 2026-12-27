@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -189,14 +188,72 @@
     .challenge-item {
       display: flex; align-items: flex-start; gap: 12px; padding: 14px;
       border: 1.5px solid var(--border); border-radius: 14px; cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, opacity 0.2s;
     }
-    .challenge-item.checked { background: #ecfdf5; border-color: var(--accent); }
+    .challenge-item.checked {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+    .challenge-item.completed-locked {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.45);
+      opacity: 0.65;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
     .challenge-item.locked { opacity: 0.65; background: #f1f5f9; border-style: dashed; cursor: not-allowed; }
     .challenge-day { font-weight: 800; color: var(--primary-dark); display: block; font-size: 0.9rem; }
     .challenge-text { color: var(--muted); font-size: 0.92rem; }
     .completion-banner {
       margin-top: 18px; background: #ecfdf5; border: 1.5px solid #34d399; color: #065f46;
       padding: 16px; border-radius: 16px; text-align: center; font-weight: 700;
+    }
+
+    /* Posters */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .poster-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .poster-preview {
+      height: 180px;
+      background: linear-gradient(135deg, #d1fae5, #ccfbf1);
+      display: grid;
+      place-items: center;
+      color: var(--primary-dark);
+      font-weight: 800;
+      text-align: center;
+      padding: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .poster-body {
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .poster-body h3 { font-size: 1.05rem; color: var(--text); }
+    .poster-body p { font-size: 0.9rem; color: var(--muted); }
+    .poster-tag {
+      display: inline-block;
+      background: #e6f7f3;
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      width: fit-content;
     }
 
     /* Toast & Install Banner */
@@ -226,7 +283,6 @@
 </head>
 <body>
 
-  <!-- 1. تعهد الطالب (يظهر مرة واحدة) -->
   <div class="pledge-overlay hidden" id="pledgeOverlay" role="dialog" aria-modal="true" aria-labelledby="pledgeModalTitle">
     <div class="pledge-modal" id="pledgeModal">
       <div class="pledge-form-content">
@@ -246,7 +302,6 @@
     </div>
   </div>
 
-  <!-- 2. الهيدر + أزرار التثبيت والإشعارات الدائمة -->
   <header>
     <div class="nav-container">
       <a href="#" class="brand">
@@ -261,6 +316,7 @@
       <nav>
         <a href="#stats" data-i18n="navImpact">الأثر</a>
         <a href="#challenge" data-i18n="navChallenge">تحدي 5 أيام</a>
+        <a href="#posters" data-i18n="navPosters">البوسترات</a>
       </nav>
       <div class="header-actions">
         <div class="header-streak" id="headerStreak">🔥 0</div>
@@ -271,7 +327,6 @@
     </div>
   </header>
 
-  <!-- Hero -->
   <section class="hero">
     <div>
       <div class="badge" data-i18n="badge">ثانوية العلماء للمتفوقين — بغداد • The Earth Prize 2027</div>
@@ -289,7 +344,6 @@
     </div>
   </section>
 
-  <!-- Stats -->
   <section id="stats">
     <div class="stats-grid">
       <div class="stat-card"><div class="stat-number">5</div><div class="stat-label" data-i18n="stat1">أعضاء الفريق الطلابي</div></div>
@@ -299,7 +353,6 @@
     </div>
   </section>
 
-  <!-- Challenge -->
   <section id="challenge">
     <div class="section-head">
       <h2 data-i18n="challengeTitle">تحدي الـ 5 أيام للنظافة (الأحد – الخميس)</h2>
@@ -319,13 +372,54 @@
     </div>
   </section>
 
+  <section id="posters">
+    <div class="section-head">
+      <h2 data-i18n="postersTitle">ركن البوسترات والتوعية</h2>
+      <p data-i18n="postersDesc">المواد التوعوية التي يطورها فريقنا لتذكير الطلاب بأهمية الحفاظ على بيئة المدرسة.</p>
+    </div>
+
+    <div class="cards-grid">
+      <div class="poster-card">
+        <div class="poster-preview" data-i18n="poster1Preview">«خطوة صغيرة كل يوم... تصنع مدرسة أجمل»</div>
+        <div class="poster-body">
+          <div>
+            <h3 data-i18n="poster1Title">بوستر النظافة اليومية</h3>
+            <p data-i18n="poster1Desc">يذكّر الطلاب برمي النفايات في السلة وعدم ترك الأوراق في الممرات.</p>
+          </div>
+          <span class="poster-tag" data-i18n="posterStatus1">متوفر / قيد الطباعة</span>
+        </div>
+      </div>
+
+      <div class="poster-card">
+        <div class="poster-preview" data-i18n="poster2Preview">«مكانك يعكس وعيك»</div>
+        <div class="poster-body">
+          <div>
+            <h3 data-i18n="poster2Title">بوستر الصفوف والرحلات</h3>
+            <p data-i18n="poster2Desc">رسالة قصيرة تُعلّق داخل الصف لتشجيع الطلاب على ترك رحلاتهم نظيفة.</p>
+          </div>
+          <span class="poster-tag" data-i18n="posterStatus2">قيد التطوير</span>
+        </div>
+      </div>
+
+      <div class="poster-card">
+        <div class="poster-preview" data-i18n="poster3Preview">«لا ترمِها... التقطها»</div>
+        <div class="poster-body">
+          <div>
+            <h3 data-i18n="poster3Title">بوستر الساحة والمقصف</h3>
+            <p data-i18n="poster3Desc">يوجه الطلاب للتخلص السليم من قناني الماء وأغلفة الطعام بعد الفرصة.</p>
+          </div>
+          <span class="poster-tag" data-i18n="posterStatus3">خطة المرحلة القادمة</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <footer>
     <h3>Green Vision OHS</h3>
     <p data-i18n="footerDesc">مبادرة طلابية مستقلة في ثانوية العلماء للمتفوقين (بغداد، العراق) — مشاركة في مسابقة The Earth Prize 2027.</p>
     <div class="footer-bottom">© 2026 Green Vision OHS</div>
   </footer>
 
-  <!-- شريط الإشعارات ونافذة التثبيت -->
   <div class="toast-bar" id="toastBar" role="status" aria-live="polite"></div>
   <div class="install-banner" id="installBanner">
     <div>
@@ -341,7 +435,7 @@
   <script>
     const translations = {
       ar: {
-        navImpact: "الأثر", navChallenge: "تحدي 5 أيام",
+        navImpact: "الأثر", navChallenge: "تحدي 5 أيام", navPosters: "البوسترات",
         badge: "ثانوية العلماء للمتفوقين — بغداد • The Earth Prize 2027",
         heroTitle: "معاً نحو مدرسة أنظف <span>بعادات يومية بسيطة</span>",
         heroDesc: "مبادرة طلابية تهدف لتحويل النظافة في مدرستنا إلى عادة يومية سهلة ومستمرة عبر التحدي اليومي والتذكير العملي.",
@@ -360,6 +454,20 @@
         lockedLabel: "مقفول حتى يومه",
         doneTitle: "🌟 كفو! أكملت التحدي 5/5 لهذا الأسبوع",
         doneQuote: "«الوعي الحقيقي ليس في الكلمات، بل في أثرٍ نظيف تتركه وراءك كل يوم.»",
+        postersTitle: "ركن البوسترات والتوعية",
+        postersDesc: "المواد التوعوية التي يطورها فريقنا لتذكير الطلاب بأهمية الحفاظ على بيئة المدرسة.",
+        poster1Preview: "«خطوة صغيرة كل يوم... تصنع مدرسة أجمل»",
+        poster1Title: "بوستر النظافة اليومية",
+        poster1Desc: "يذكّر الطلاب برمي النفايات في السلة وعدم ترك الأوراق في الممرات.",
+        posterStatus1: "متوفر / قيد الطباعة",
+        poster2Preview: "«مكانك يعكس وعيك»",
+        poster2Title: "بوستر الصفوف والرحلات",
+        poster2Desc: "رسالة قصيرة تُعلّق داخل الصف لتشجيع الطلاب على ترك رحلاتهم نظيفة.",
+        posterStatus2: "قيد التطوير",
+        poster3Preview: "«لا ترمِها... التقطها»",
+        poster3Title: "بوستر الساحة والمقصف",
+        poster3Desc: "يوجه الطلاب للتخلص السليم من قناني الماء وأغلفة الطعام بعد الفرصة.",
+        posterStatus3: "خطة المرحلة القادمة",
         footerDesc: "مبادرة طلابية مستقلة في ثانوية العلماء للمتفوقين (بغداد، العراق) — مشاركة في مسابقة The Earth Prize 2027.",
         tips: [
           "إذا لم تجد سلة نفايات قريبة، احتفظ بالورقة الصغيرة في حقيبتك حتى تصل إلى أقرب سلة.",
@@ -375,7 +483,7 @@
         ]
       },
       en: {
-        navImpact: "Impact", navChallenge: "5-Day Challenge",
+        navImpact: "Impact", navChallenge: "5-Day Challenge", navPosters: "Posters",
         badge: "Scholars High School — Baghdad • The Earth Prize 2027",
         heroTitle: "Toward a Cleaner School with <span>Simple Daily Habits</span>",
         heroDesc: "A student-led initiative turning school cleanliness into an easy daily habit.",
@@ -394,6 +502,20 @@
         lockedLabel: "Locked until its day",
         doneTitle: "🌟 Amazing! You completed 5/5 this week",
         doneQuote: "“True awareness is the clean mark you leave behind every day.”",
+        postersTitle: "Awareness Posters Hub",
+        postersDesc: "Visual materials developed by our team to remind students to care for our school environment.",
+        poster1Preview: "“One small step daily… creates a better school”",
+        poster1Title: "Daily Cleanliness Poster",
+        poster1Desc: "Reminds students to use trash bins and keep hallways free of litter.",
+        posterStatus1: "Ready / Printing",
+        poster2Preview: "“Your space reflects your awareness”",
+        poster2Title: "Classroom & Desk Poster",
+        poster2Desc: "A short classroom reminder encouraging students to leave their desks clean.",
+        posterStatus2: "In Development",
+        poster3Preview: "“Don’t drop it… pick it up”",
+        poster3Title: "Yard & Canteen Poster",
+        poster3Desc: "Guides students to dispose of bottles and food wrappers properly after break.",
+        posterStatus3: "Next Phase Plan",
         footerDesc: "An independent student initiative at Scholars High School (Baghdad, Iraq).",
         tips: [
           "Keep small wrappers in your bag until you reach a bin.",
@@ -607,9 +729,14 @@
       list.innerHTML = items.map((item, idx) => {
         const isUnlocked = !isWeekend && idx <= maxUnlockedIndex;
         const isChecked = checked.includes(idx);
+        const isCompletedLocked = isChecked && isUnlocked;
+        const stateClass = isCompletedLocked
+          ? 'completed-locked'
+          : (isChecked ? 'checked' : (!isUnlocked ? 'locked' : ''));
+
         return `
-          <label class="challenge-item ${isChecked ? 'checked' : ''} ${!isUnlocked ? 'locked' : ''}">
-            <input type="checkbox" ${isChecked ? 'checked' : ''} ${!isUnlocked ? 'disabled' : ''} onchange="toggleChallenge(${idx})" />
+          <label class="challenge-item ${stateClass}">
+            <input type="checkbox" ${isChecked ? 'checked' : ''} ${(!isUnlocked || isChecked) ? 'disabled' : ''} onchange="toggleChallenge(${idx})" />
             <div>
               <span class="challenge-day">${item.day} ${!isUnlocked ? `🔒 (${translations[currentLang].lockedLabel})` : ''}</span>
               <span class="challenge-text">${item.text}</span>
@@ -635,8 +762,9 @@
     function toggleChallenge(idx) {
       const { weekKey, isWeekend, maxUnlockedIndex } = getIraqSchoolWeekInfo();
       if (isWeekend || idx > maxUnlockedIndex) return;
-      let checked = getCheckedDays(weekKey);
-      checked = checked.includes(idx) ? checked.filter(i => i !== idx) : [...checked, idx];
+      const checked = getCheckedDays(weekKey);
+      if (checked.includes(idx)) return;
+      checked.push(idx);
       localStorage.setItem(weekKey, JSON.stringify(checked));
       renderChallenges();
     }
@@ -652,4 +780,3 @@
   </script>
 </body>
 </html>
-```
