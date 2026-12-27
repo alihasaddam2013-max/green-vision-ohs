@@ -164,7 +164,7 @@
     .section-head { text-align: center; margin-bottom: 28px; }
     .section-head h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; margin-bottom: 6px; }
     .section-head p { color: var(--muted); }
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
     .stat-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
       padding: 22px; text-align: center; box-shadow: var(--shadow);
@@ -348,7 +348,7 @@
     <div class="stats-grid">
       <div class="stat-card"><div class="stat-number">5</div><div class="stat-label" data-i18n="stat1">أعضاء الفريق الطلابي</div></div>
       <div class="stat-card"><div class="stat-number">5</div><div class="stat-label" data-i18n="stat2">أيام الدوام في التحدي</div></div>
-      <div class="stat-card"><div class="stat-number">~180</div><div class="stat-label" data-i18n="stat3">يوم دوام تقريبي بالسنة</div></div>
+      <div class="stat-card"><div class="stat-number" id="uniqueDevicesCount">0</div><div class="stat-label" data-i18n="statDevices">أجهزة فريدة مسجّلة</div></div>
       <div class="stat-card"><div class="stat-number" id="streakStatNumber">0</div><div class="stat-label" data-i18n="stat5">ستريك متتالي</div></div>
     </div>
   </section>
@@ -433,6 +433,8 @@
   </div>
 
   <script>
+    const COUNTER_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwphxsz2PP41DUnBwRKLxSsTdx63Rdu1pgPTOpBjL-0MHL-XvGkTBC0hnQr23Hsls0WVg/exec';
+
     const translations = {
       ar: {
         navImpact: "الأثر", navChallenge: "تحدي 5 أيام", navPosters: "البوسترات",
@@ -446,7 +448,7 @@
         thanksTitle: "شكراً لتعهدك!",
         thanksMsg: "كل خطوة صغيرة منك تصنع فرقاً حقيقياً في مدرستنا.",
         tipHeading: "💡 نصيحة بيئية سريعة", tipNext: "نصيحة أخرى",
-        stat1: "أعضاء الفريق الطلابي", stat2: "أيام الدوام في التحدي", stat3: "يوم دوام تقريبي بالسنة", stat5: "ستريك متتالي",
+        stat1: "أعضاء الفريق الطلابي", stat2: "أيام الدوام في التحدي", statDevices: "أجهزة فريدة مسجّلة", stat5: "ستريك متتالي",
         challengeTitle: "تحدي الـ 5 أيام للنظافة (الأحد – الخميس)",
         challengeDesc: "يتجدد أسبوعياً ويُفتح كل يوم في موعده. علامات الصح تُحفظ تلقائياً في متصفحك.",
         progressLabel: "تقدمك في التحدي",
@@ -494,7 +496,7 @@
         thanksTitle: "Thank you for pledging!",
         thanksMsg: "Every small step from you makes a real difference.",
         tipHeading: "💡 Quick Eco Tip", tipNext: "Next tip",
-        stat1: "Student Team Members", stat2: "School Days in Challenge", stat3: "Approx. School Days/Year", stat5: "Active Streak",
+        stat1: "Student Team Members", stat2: "School Days in Challenge", statDevices: "Unique Devices Logged", stat5: "Active Streak",
         challengeTitle: "5-Day Cleanliness Challenge (Sun – Thu)",
         challengeDesc: "Resets weekly and unlocks day by day.",
         progressLabel: "Your Progress",
@@ -536,6 +538,55 @@
     let tipIndex = 0;
     let isPledgeClosing = false;
     let deferredInstallPrompt = null;
+
+    function getDeviceId() {
+      let id = localStorage.getItem('gv_device_id');
+      if (!id) {
+        id = 'dev_' + Math.random().toString(36).slice(2, 10) + '_' + Date.now().toString(36);
+        localStorage.setItem('gv_device_id', id);
+      }
+      return id;
+    }
+
+    async function fetchUniqueCount() {
+      const el = document.getElementById('uniqueDevicesCount');
+      const localCount = parseInt(localStorage.getItem('gv_local_unique_count') || '0', 10);
+      el.textContent = localCount;
+
+      if (!COUNTER_ENDPOINT) return;
+      try {
+        const res = await fetch(`${COUNTER_ENDPOINT}?action=count`, { cache: 'no-store' });
+        const data = await res.json();
+        if (typeof data.count === 'number') {
+          el.textContent = data.count;
+        }
+      } catch {}
+    }
+
+    async function trackUniqueDevice() {
+      const alreadyCounted = localStorage.getItem('gv_device_counted') === 'true';
+      if (alreadyCounted) {
+        fetchUniqueCount();
+        return;
+      }
+
+      localStorage.setItem('gv_device_counted', 'true');
+      const nextLocal = parseInt(localStorage.getItem('gv_local_unique_count') || '0', 10) + 1;
+      localStorage.setItem('gv_local_unique_count', String(nextLocal));
+      document.getElementById('uniqueDevicesCount').textContent = nextLocal;
+
+      if (!COUNTER_ENDPOINT) return;
+      try {
+        const deviceId = getDeviceId();
+        const res = await fetch(`${COUNTER_ENDPOINT}?action=log&deviceId=${encodeURIComponent(deviceId)}`, {
+          cache: 'no-store'
+        });
+        const data = await res.json();
+        if (typeof data.count === 'number') {
+          document.getElementById('uniqueDevicesCount').textContent = data.count;
+        }
+      } catch {}
+    }
 
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
@@ -641,6 +692,7 @@
       } else {
         overlay.classList.add('hidden');
         document.body.classList.remove('modal-open');
+        trackUniqueDevice();
       }
     }
 
@@ -648,6 +700,7 @@
       if (isPledgeClosing) return;
       isPledgeClosing = true;
       localStorage.setItem('gv_pledged', 'true');
+      trackUniqueDevice();
       document.getElementById('pledgeModal').classList.add('confirmed');
       setTimeout(() => {
         document.getElementById('pledgeOverlay').classList.add('hidden');
@@ -671,6 +724,7 @@
       });
       renderTip();
       renderChallenges();
+      fetchUniqueCount();
     }
 
     function toggleLanguage() { applyLanguage(currentLang === 'ar' ? 'en' : 'ar'); }
