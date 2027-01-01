@@ -171,7 +171,7 @@
     .section-head { text-align: center; margin-bottom: 26px; }
     .section-head h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; margin-bottom: 6px; }
     .section-head p { color: var(--muted); }
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
     .stat-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
       padding: 20px; text-align: center; box-shadow: var(--shadow);
@@ -232,15 +232,24 @@
       flex-direction: column;
     }
     .poster-preview {
-      height: 180px;
+      height: 220px;
       background: linear-gradient(135deg, #d1fae5, #ccfbf1);
       display: grid;
       place-items: center;
       color: var(--primary-dark);
       font-weight: 800;
       text-align: center;
-      padding: 20px;
+      padding: 14px;
       border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .poster-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 12px;
+      background: #ffffff;
+      cursor: zoom-in;
     }
     .poster-body {
       padding: 18px;
@@ -252,6 +261,13 @@
     }
     .poster-body h3 { font-size: 1.05rem; color: var(--text); }
     .poster-body p { font-size: 0.9rem; color: var(--muted); }
+    .poster-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
     .poster-tag {
       display: inline-block;
       background: #e6f7f3;
@@ -261,6 +277,36 @@
       padding: 4px 10px;
       border-radius: 999px;
       width: fit-content;
+    }
+    .poster-dl-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Poster Lightbox */
+    .lightbox-overlay {
+      position: fixed; inset: 0; z-index: 2500;
+      background: rgba(15, 23, 42, 0.82);
+      display: none; place-items: center; padding: 18px;
+    }
+    .lightbox-overlay.show { display: grid; }
+    .lightbox-card {
+      background: #ffffff; border-radius: 20px; padding: 14px;
+      max-width: 560px; width: 100%; text-align: center;
+    }
+    .lightbox-card img {
+      width: 100%; max-height: 75vh; object-fit: contain; border-radius: 12px;
+    }
+    .lightbox-close {
+      margin-top: 10px; background: var(--primary-dark); color: #fff; border: none;
+      padding: 8px 18px; border-radius: 12px; font-family: inherit; font-weight: 700; cursor: pointer;
     }
 
     /* Toast & Install Banner */
@@ -358,8 +404,6 @@
   <section id="stats">
     <div class="stats-grid">
       <div class="stat-card"><div class="stat-number">5</div><div class="stat-label" data-i18n="stat1">أعضاء الفريق الطلابي</div></div>
-      <div class="stat-card"><div class="stat-number">5</div><div class="stat-label" data-i18n="stat2">أيام الدوام في التحدي</div></div>
-      <div class="stat-card"><div class="stat-number" id="uniqueDevicesCount">0</div><div class="stat-label" data-i18n="statDevices">أجهزة فريدة مسجّلة</div></div>
       <div class="stat-card"><div class="stat-number" id="streakStatNumber">0</div><div class="stat-label" data-i18n="stat5">ستريك متتالي</div></div>
     </div>
   </section>
@@ -391,13 +435,18 @@
 
     <div class="cards-grid">
       <div class="poster-card">
-        <div class="poster-preview" data-i18n="poster1Preview">«خطوة صغيرة كل يوم... تصنع مدرسة أجمل»</div>
+        <div class="poster-preview">
+          <img id="poster1Img" src="./poster-1.jpg" alt="بوستر مدرستنا تعكس وعينا مع رمز QR" onclick="openLightbox(this.src)" />
+        </div>
         <div class="poster-body">
           <div>
-            <h3 data-i18n="poster1Title">بوستر النظافة اليومية</h3>
-            <p data-i18n="poster1Desc">يذكّر الطلاب برمي النفايات في السلة وعدم ترك الأوراق في الممرات.</p>
+            <h3 data-i18n="poster1Title">مدرستنا.. تعكس وعينا</h3>
+            <p data-i18n="poster1Desc">بوستر توعوي مزوّد برمز QR للانضمام وتوقيع فريق Green Vision OHS.</p>
           </div>
-          <span class="poster-tag" data-i18n="posterStatus1">متوفر / قيد الطباعة</span>
+          <div class="poster-meta-row">
+            <span class="poster-tag" data-i18n="posterStatus1">متوفر / جاهز للطباعة</span>
+            <button class="poster-dl-btn" onclick="downloadPoster('./poster-1.jpg', 'green-vision-poster-1.jpg')">تحميل</button>
+          </div>
         </div>
       </div>
 
@@ -431,6 +480,13 @@
     <div class="footer-bottom">© 2026 Green Vision OHS</div>
   </footer>
 
+  <div class="lightbox-overlay" id="lightboxOverlay" onclick="closeLightbox(event)">
+    <div class="lightbox-card" onclick="event.stopPropagation()">
+      <img id="lightboxImg" src="" alt="معاينة البوستر" />
+      <button class="lightbox-close" onclick="closeLightbox()">إغلاق</button>
+    </div>
+  </div>
+
   <div class="toast-bar" id="toastBar" role="status" aria-live="polite"></div>
   <div class="install-banner" id="installBanner">
     <div>
@@ -459,7 +515,7 @@
         thanksTitle: "شكراً لتعهدك!",
         thanksMsg: "كل خطوة صغيرة منك تصنع فرقاً حقيقياً في مدرستنا.",
         tipHeading: "💡 نصيحة بيئية سريعة", tipNext: "نصيحة أخرى",
-        stat1: "أعضاء الفريق الطلابي", stat2: "أيام الدوام في التحدي", statDevices: "أجهزة فريدة مسجّلة", stat5: "ستريك متتالي",
+        stat1: "أعضاء الفريق الطلابي", stat5: "ستريك متتالي",
         challengeTitle: "تحدي الـ 5 أيام للنظافة (الأحد – الخميس)",
         challengeDesc: "يتجدد أسبوعياً ويُفتح كل يوم في موعده. علامات الصح تُحفظ تلقائياً في متصفحك.",
         progressLabel: "تقدمك في التحدي",
@@ -469,10 +525,9 @@
         doneQuote: "«الوعي الحقيقي ليس في الكلمات، بل في أثرٍ نظيف تتركه وراءك كل يوم.»",
         postersTitle: "ركن البوسترات والتوعية",
         postersDesc: "المواد التوعوية التي يطورها فريقنا لتذكير الطلاب بأهمية الحفاظ على بيئة المدرسة.",
-        poster1Preview: "«خطوة صغيرة كل يوم... تصنع مدرسة أجمل»",
-        poster1Title: "بوستر النظافة اليومية",
-        poster1Desc: "يذكّر الطلاب برمي النفايات في السلة وعدم ترك الأوراق في الممرات.",
-        posterStatus1: "متوفر / قيد الطباعة",
+        poster1Title: "مدرستنا.. تعكس وعينا",
+        poster1Desc: "بوستر توعوي مزوّد برمز QR للانضمام وتوقيع فريق Green Vision OHS.",
+        posterStatus1: "متوفر / جاهز للطباعة",
         poster2Preview: "«مكانك يعكس وعيك»",
         poster2Title: "بوستر الصفوف والرحلات",
         poster2Desc: "رسالة قصيرة تُعلّق داخل الصف لتشجيع الطلاب على ترك رحلاتهم نظيفة.",
@@ -507,7 +562,7 @@
         thanksTitle: "Thank you for pledging!",
         thanksMsg: "Every small step from you makes a real difference.",
         tipHeading: "💡 Quick Eco Tip", tipNext: "Next tip",
-        stat1: "Student Team Members", stat2: "School Days in Challenge", statDevices: "Unique Devices Logged", stat5: "Active Streak",
+        stat1: "Student Team Members", stat5: "Active Streak",
         challengeTitle: "5-Day Cleanliness Challenge (Sun – Thu)",
         challengeDesc: "Resets weekly and unlocks day by day.",
         progressLabel: "Your Progress",
@@ -517,10 +572,9 @@
         doneQuote: "“True awareness is the clean mark you leave behind every day.”",
         postersTitle: "Awareness Posters Hub",
         postersDesc: "Visual materials developed by our team to remind students to care for our school environment.",
-        poster1Preview: "“One small step daily… creates a better school”",
-        poster1Title: "Daily Cleanliness Poster",
-        poster1Desc: "Reminds students to use trash bins and keep hallways free of litter.",
-        posterStatus1: "Ready / Printing",
+        poster1Title: "Our School Reflects Our Awareness",
+        poster1Desc: "Awareness poster with QR code and Green Vision OHS team signature.",
+        posterStatus1: "Ready / Printable",
         poster2Preview: "“Your space reflects your awareness”",
         poster2Title: "Classroom & Desk Poster",
         poster2Desc: "A short classroom reminder encouraging students to leave their desks clean.",
@@ -559,43 +613,16 @@
       return id;
     }
 
-    async function fetchUniqueCount() {
-      const el = document.getElementById('uniqueDevicesCount');
-      const localCount = parseInt(localStorage.getItem('gv_local_unique_count') || '0', 10);
-      el.textContent = localCount;
-
-      if (!COUNTER_ENDPOINT) return;
-      try {
-        const res = await fetch(`${COUNTER_ENDPOINT}?action=count`, { cache: 'no-store' });
-        const data = await res.json();
-        if (typeof data.count === 'number') {
-          el.textContent = data.count;
-        }
-      } catch {}
-    }
-
     async function trackUniqueDevice() {
       const alreadyCounted = localStorage.getItem('gv_device_counted') === 'true';
-      if (alreadyCounted) {
-        fetchUniqueCount();
-        return;
-      }
+      if (alreadyCounted || !COUNTER_ENDPOINT) return;
 
       localStorage.setItem('gv_device_counted', 'true');
-      const nextLocal = parseInt(localStorage.getItem('gv_local_unique_count') || '0', 10) + 1;
-      localStorage.setItem('gv_local_unique_count', String(nextLocal));
-      document.getElementById('uniqueDevicesCount').textContent = nextLocal;
-
-      if (!COUNTER_ENDPOINT) return;
       try {
         const deviceId = getDeviceId();
-        const res = await fetch(`${COUNTER_ENDPOINT}?action=log&deviceId=${encodeURIComponent(deviceId)}`, {
+        await fetch(`${COUNTER_ENDPOINT}?action=log&deviceId=${encodeURIComponent(deviceId)}`, {
           cache: 'no-store'
         });
-        const data = await res.json();
-        if (typeof data.count === 'number') {
-          document.getElementById('uniqueDevicesCount').textContent = data.count;
-        }
       } catch {}
     }
 
@@ -733,6 +760,24 @@
       }, 1200);
     }
 
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxOverlay').classList.add('show');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightboxOverlay').classList.remove('show');
+    }
+
+    function downloadPoster(url, filename) {
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
     function applyLanguage(lang) {
       currentLang = lang;
       localStorage.setItem('gv_lang', lang);
@@ -747,7 +792,6 @@
       });
       renderTip();
       renderChallenges();
-      fetchUniqueCount();
     }
 
     function toggleLanguage() { applyLanguage(currentLang === 'ar' ? 'en' : 'ar'); }
