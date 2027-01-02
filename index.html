@@ -401,6 +401,7 @@
     </div>
   </section>
 
+  <!-- الإحصاءات: مربعان فقط (تم حذف أيام الدوام والأجهزة الفريدة) -->
   <section id="stats">
     <div class="stats-grid">
       <div class="stat-card"><div class="stat-number">5</div><div class="stat-label" data-i18n="stat1">أعضاء الفريق الطلابي</div></div>
@@ -434,6 +435,7 @@
     </div>
 
     <div class="cards-grid">
+      <!-- الخانة الأولى: البوستر الجديد -->
       <div class="poster-card">
         <div class="poster-preview">
           <img id="poster1Img" src="./poster-1.jpg" alt="بوستر مدرستنا تعكس وعينا مع رمز QR" onclick="openLightbox(this.src)" />
@@ -895,7 +897,18 @@
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(reg => {
+          reg.update();
+          reg.addEventListener('updatefound', () => {
+            const newWorker = reg.installing;
+            if (!newWorker) return;
+            newWorker.addEventListener('statechange', () => {
+              if (newWorker.state === 'activated' && navigator.serviceWorker.controller) {
+                window.location.reload();
+              }
+            });
+          });
+        }).catch(() => {});
       });
     }
   </script>
