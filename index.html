@@ -171,6 +171,11 @@
     .section-head { text-align: center; margin-bottom: 26px; }
     .section-head h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; margin-bottom: 6px; }
     .section-head p { color: var(--muted); }
+    .days-range {
+      display: inline-block;
+      white-space: nowrap;
+      direction: rtl;
+    }
     .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
     .stat-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
@@ -401,7 +406,6 @@
     </div>
   </section>
 
-  <!-- الإحصاءات: مربعان فقط (تم حذف أيام الدوام والأجهزة الفريدة) -->
   <section id="stats">
     <div class="stats-grid">
       <div class="stat-card"><div class="stat-number">5</div><div class="stat-label" data-i18n="stat1">أعضاء الفريق الطلابي</div></div>
@@ -411,7 +415,7 @@
 
   <section id="challenge">
     <div class="section-head">
-      <h2 data-i18n="challengeTitle">تحدي الـ 5 أيام للنظافة (الأحد – الخميس)</h2>
+      <h2 data-i18n="challengeTitle">تحدي الـ 5 أيام للنظافة <span class="days-range">(الاحد-الخميس)</span></h2>
       <p data-i18n="challengeDesc">يتجدد أسبوعياً ويُفتح كل يوم في موعده. علامات الصح تُحفظ تلقائياً في متصفحك.</p>
     </div>
     <div class="challenge-wrapper">
@@ -435,7 +439,6 @@
     </div>
 
     <div class="cards-grid">
-      <!-- الخانة الأولى: البوستر الجديد -->
       <div class="poster-card">
         <div class="poster-preview">
           <img id="poster1Img" src="./poster-1.jpg" alt="بوستر مدرستنا تعكس وعينا مع رمز QR" onclick="openLightbox(this.src)" />
@@ -518,10 +521,10 @@
         thanksMsg: "كل خطوة صغيرة منك تصنع فرقاً حقيقياً في مدرستنا.",
         tipHeading: "💡 نصيحة بيئية سريعة", tipNext: "نصيحة أخرى",
         stat1: "أعضاء الفريق الطلابي", stat5: "ستريك متتالي",
-        challengeTitle: "تحدي الـ 5 أيام للنظافة (الأحد – الخميس)",
+        challengeTitle: 'تحدي الـ 5 أيام للنظافة <span class="days-range">(الاحد-الخميس)</span>',
         challengeDesc: "يتجدد أسبوعياً ويُفتح كل يوم في موعده. علامات الصح تُحفظ تلقائياً في متصفحك.",
         progressLabel: "تقدمك في التحدي",
-        weekendMsg: "اليوم عطلة نهاية الأسبوع (الجمعة / السبت) — الستريك مجمّد وثابت حتى الأحد الساعة 12:00 صباحاً.",
+        weekendMsg: 'اليوم عطلة نهاية الأسبوع <span class="days-range">(الجمعة-السبت)</span> — الستريك مجمّد وثابت حتى الأحد الساعة 12:00 صباحاً.',
         lockedLabel: "مقفول حتى يومه",
         doneTitle: "🌟 كفو! أكملت التحدي 5/5 لهذا الأسبوع",
         doneQuote: "«الوعي الحقيقي ليس في الكلمات، بل في أثرٍ نظيف تتركه وراءك كل يوم.»",
@@ -565,10 +568,10 @@
         thanksMsg: "Every small step from you makes a real difference.",
         tipHeading: "💡 Quick Eco Tip", tipNext: "Next tip",
         stat1: "Student Team Members", stat5: "Active Streak",
-        challengeTitle: "5-Day Cleanliness Challenge (Sun – Thu)",
+        challengeTitle: '5-Day Cleanliness Challenge <span class="days-range">(Sun-Thu)</span>',
         challengeDesc: "Resets weekly and unlocks day by day.",
         progressLabel: "Your Progress",
-        weekendMsg: "Weekend break — streak is frozen until Sunday 12:00 AM.",
+        weekendMsg: 'Weekend break <span class="days-range">(Fri-Sat)</span> — streak is frozen until Sunday 12:00 AM.',
         lockedLabel: "Locked until its day",
         doneTitle: "🌟 Amazing! You completed 5/5 this week",
         doneQuote: "“True awareness is the clean mark you leave behind every day.”",
